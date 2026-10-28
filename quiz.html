@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#私のエコ妖精 - 診断</title>
+  
+  <!-- Google Fonts: Stick -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Stick&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/quiz.css">
+</head>
+<body>
+
+  <!-- Q1時は bg-first、Q2以降は bg-shindan02 にJSで自動切替 -->
+  <div id="quiz-container" class="quiz-container bg-first">
+    
+    <!-- プログレスバー -->
+    <div class="progress-container">
+      <div id="progress-bar" class="progress-bar" style="width: 20%;"></div>
+    </div>
+
+    <!-- 質問枠 -->
+    <div class="question-box">
+      <span id="question-number" class="question-number">Q1</span>
+      <span id="question-text" class="question-text">「もったいない！」と思うのはどんなとき？</span>
+    </div>
+
+    <!-- 選択肢リスト -->
+    <div id="options-list" class="options-list">
+      <!-- JavaScriptで選択肢を動的生成します -->
+    </div>
+
+    <!-- 戻るボタン（Q1のときは非表示） -->
+    <button id="btn-back" class="nav-btn btn-back" style="display: none;">戻る</button>
+
+    <!-- 次へボタン -->
+    <button id="btn-next" class="nav-btn btn-next">次</button>
+
+  </div>
+
+  <script>
+    // 診断の質問データリスト
+    const quizData = [
+      {
+        number: "Q1",
+        question: "「もったいない！」と思うのはどんなとき？",
+        options: [
+          "壊れていないのに捨てられているものを見たとき",
+          "新商品に買い替えたとき",
+          "食べ物を残したとき",
+          "あまり気にしたことがない"
+        ]
+      },
+      {
+        number: "Q2",
+        question: "普段の買い物で意識していることは？",
+        options: [
+          "マイバッグを持参する",
+          "必要最小限のものだけ買う",
+          "詰替え用・エコ包装を選ぶ",
+          "特に意識していない"
+        ]
+      },
+      {
+        number: "Q3",
+        question: "部屋を出るとき、電気やエアコンはどうしてる？",
+        options: [
+          "こまめに必ず消す",
+          "短時間の外出ならつけっぱなしのこともある",
+          "消し忘れることがよくある",
+          "家族や同居人に任せている"
+        ]
+      }
+    ];
+
+    let currentStep = 0;
+    const userAnswers = [];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const progressBar = document.getElementById("progress-bar");
+    const qNumberEl = document.getElementById("question-number");
+    const qTextEl = document.getElementById("question-text");
+    const optionsListEl = document.getElementById("options-list");
+    const btnBack = document.getElementById("btn-back");
+    const btnNext = document.getElementById("btn-next");
+
+    function renderQuestion() {
+      const data = quizData[currentStep];
+
+      // 1. 進捗バーの更新
+      const progressPercent = ((currentStep + 1) / quizData.length) * 100;
+      progressBar.style.width = progressPercent + "%";
+
+      // 2. 質問文の更新
+      qNumberEl.textContent = data.number;
+      qTextEl.textContent = data.question;
+
+      // 3. 背景画像と「戻る」ボタンの切り替え（Q1かそれ以降か）
+      if (currentStep === 0) {
+        quizContainer.className = "quiz-container bg-first";
+        btnBack.style.display = "none";
+        btnNext.className = "nav-btn btn-next-first";
+      } else {
+        quizContainer.className = "quiz-container bg-shindan02";
+        btnBack.style.display = "inline-block";
+        btnNext.className = "nav-btn btn-next";
+      }
+
+      // 4. 選択肢の描画
+      optionsListEl.innerHTML = "";
+      data.options.forEach((optText, index) => {
+        const label = document.createElement("label");
+        label.className = "option-item";
+
+        const isChecked = userAnswers[currentStep] === index ? "checked" : "";
+
+        label.innerHTML = `
+          <input type="radio" name="quiz_opt" value="${index}" ${isChecked}>
+          <span class="option-label">${optText}</span>
+        `;
+        optionsListEl.appendChild(label);
+      });
+    }
+
+    // 次へボタンの処理
+    btnNext.addEventListener("click", () => {
+      const selected = document.querySelector('input[name="quiz_opt"]:checked');
+      if (!selected) {
+        alert("選択肢を1つ選んでください！");
+        return;
+      }
+
+      userAnswers[currentStep] = parseInt(selected.value);
+
+      if (currentStep < quizData.length - 1) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        alert("診断完了！結果画面へ遷移します。");
+        // location.href = "result.html"; // 結果ページへ遷移する場合
+      }
+    });
+
+    // 戻るボタンの処理
+    btnBack.addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        renderQuestion();
+      }
+    });
+
+    // 初期表示
+    renderQuestion();
+  </script>
+</body>
+</html>

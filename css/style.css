@@ -1,0 +1,118 @@
+@charset "UTF-8";
+
+/* 全体のスタイルリセット */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Stick", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #e0e0e0;
+}
+
+/* メイン画面コンテナ */
+.top-container {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  aspect-ratio: 4 / 3;
+  
+  /* 画像パス */
+  background-image: url('../image/Top.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* キャッチコピー */
+.sub-title {
+  position: absolute;
+  top: 15%;
+  left: 13.5%;
+  font-size: 1.1rem;
+  color: #333333;
+  letter-spacing: 0.5px;
+}
+
+/* メインタイトル #私のエコ妖精 */
+.main-title {
+  position: absolute;
+  top: 20%;
+  left: 13%;
+  font-size: 3.8rem;
+  color: #ff6a00;
+  text-shadow: 
+    3px  3px 0 #ffffff,
+   -3px  3px 0 #ffffff,
+    3px -3px 0 #ffffff,
+   -3px -3px 0 #ffffff,
+    0px  3px 0 #ffffff,
+    0px -3px 0 #ffffff,
+    3px  0px 0 #ffffff,
+   -3px  0px 0 #ffffff;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* 中央の半透明テキストエリア */
+.message-box {
+  position: absolute;
+  top: 38.5%;
+  left: 13%;
+  width: 48%;
+  height: 17.5%;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+}
+
+/* 看板部分の start ボタン */
+.start-btn {
+  position: absolute;
+  bottom: 12.5%;
+  right: 13%;               /* さらに右寄りへ調整（旧: 17.5%） */
+  font-family: "Stick", sans-serif;
+  font-size: 2.3rem;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  display: inline-block;
+}
+
+.start-btn:hover {
+  transform: scale(1.08);
+  opacity: 0.9;
+}
+
+/* スマホ表示向けレスポンシブ対応 */
+@media (max-width: 600px) {
+  .sub-title {
+    font-size: 0.75rem;
+    top: 13%;
+    left: 8%;
+  }
+  .main-title {
+    font-size: 2.2rem;
+    top: 18%;
+    left: 8%;
+  }
+  .message-box {
+    left: 8%;
+    width: 60%;
+    height: 16%;
+  }
+  .start-btn {
+    font-size: 1.4rem;
+    right: 12.5%;
+    bottom: 11.5%;
+  }
+}
