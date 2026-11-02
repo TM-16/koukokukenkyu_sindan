@@ -14,8 +14,7 @@
 </head>
 <body>
 
-  <!-- Q1時は bg-first、Q2以降は bg-shindan02 にJSで自動切替 -->
-  <div id="quiz-container" class="quiz-container bg-first">
+  <div id="quiz-container" class="quiz-container">
     
     <!-- プログレスバー -->
     <div class="progress-container">
@@ -25,59 +24,33 @@
     <!-- 質問枠 -->
     <div class="question-box">
       <span id="question-number" class="question-number">Q1</span>
-      <span id="question-text" class="question-text">「もったいない！」と思うのはどんなとき？</span>
+      <span id="question-text" class="question-text"></span>
     </div>
 
     <!-- 選択肢リスト -->
     <div id="options-list" class="options-list">
-      <!-- JavaScriptで選択肢を動的生成します -->
+      <!-- JavaScriptで動的生成 -->
     </div>
 
-    <!-- 戻るボタン（Q1のときは非表示） -->
-    <button id="btn-back" class="nav-btn btn-back" style="display: none;">戻る</button>
+    <!-- 戻るボタン（Q1のときは非表示 / 2ページ目以降は back.png を表示） -->
+    <button id="btn-back" class="img-btn btn-back" style="display: none;">
+      <img src="image/back.png" alt="戻る">
+    </button>
 
     <!-- 次へボタン -->
-    <button id="btn-next" class="nav-btn btn-next">次</button>
+    <button id="btn-next" class="img-btn btn-next">
+      <img src="image/next.png" alt="次へ">
+    </button>
 
   </div>
 
-  <script>
-    // 診断の質問データリスト
-    const quizData = [
-      {
-        number: "Q1",
-        question: "「もったいない！」と思うのはどんなとき？",
-        options: [
-          "壊れていないのに捨てられているものを見たとき",
-          "新商品に買い替えたとき",
-          "食べ物を残したとき",
-          "あまり気にしたことがない"
-        ]
-      },
-      {
-        number: "Q2",
-        question: "普段の買い物で意識していることは？",
-        options: [
-          "マイバッグを持参する",
-          "必要最小限のものだけ買う",
-          "詰替え用・エコ包装を選ぶ",
-          "特に意識していない"
-        ]
-      },
-      {
-        number: "Q3",
-        question: "部屋を出るとき、電気やエアコンはどうしてる？",
-        options: [
-          "こまめに必ず消す",
-          "短時間の外出ならつけっぱなしのこともある",
-          "消し忘れることがよくある",
-          "家族や同居人に任せている"
-        ]
-      }
-    ];
+  <!-- 1. 外部の診断データファイルを読み込み -->
+  <script src="js/quiz-data.js"></script>
 
+  <!-- 2. 診断画面制御スクリプト -->
+  <script>
     let currentStep = 0;
-    const userAnswers = [];
+    const userScores = [];
 
     const quizContainer = document.getElementById("quiz-container");
     const progressBar = document.getElementById("progress-bar");
@@ -88,6 +61,11 @@
     const btnNext = document.getElementById("btn-next");
 
     function renderQuestion() {
+      if (typeof quizData === "undefined" || quizData.length === 0) {
+        qTextEl.textContent = "質問データが読み込めません。js/quiz-data.js を確認してください。";
+        return;
+      }
+
       const data = quizData[currentStep];
 
       // 1. 進捗バーの更新
@@ -95,31 +73,27 @@
       progressBar.style.width = progressPercent + "%";
 
       // 2. 質問文の更新
-      qNumberEl.textContent = data.number;
+      qNumberEl.textContent = data.number || `Q${currentStep + 1}`;
       qTextEl.textContent = data.question;
 
-      // 3. 背景画像と「戻る」ボタンの切り替え（Q1かそれ以降か）
+      // 3. 戻るボタンの表示切り替え（Q1のときは非表示、Q2以降は表示）
       if (currentStep === 0) {
-        quizContainer.className = "quiz-container bg-first";
         btnBack.style.display = "none";
-        btnNext.className = "nav-btn btn-next-first";
       } else {
-        quizContainer.className = "quiz-container bg-shindan02";
-        btnBack.style.display = "inline-block";
-        btnNext.className = "nav-btn btn-next";
+        btnBack.style.display = "block";
       }
 
       // 4. 選択肢の描画
       optionsListEl.innerHTML = "";
-      data.options.forEach((optText, index) => {
+      data.options.forEach((option, index) => {
         const label = document.createElement("label");
         label.className = "option-item";
 
-        const isChecked = userAnswers[currentStep] === index ? "checked" : "";
+        const isChecked = userScores[currentStep] === option.points ? "checked" : "";
 
         label.innerHTML = `
-          <input type="radio" name="quiz_opt" value="${index}" ${isChecked}>
-          <span class="option-label">${optText}</span>
+          <input type="radio" name="quiz_opt" value="${option.points}" ${isChecked}>
+          <span class="option-label">${option.text}</span>
         `;
         optionsListEl.appendChild(label);
       });
@@ -133,14 +107,15 @@
         return;
       }
 
-      userAnswers[currentStep] = parseInt(selected.value);
+      // 現在の選択を保存
+      userScores[currentStep] = parseInt(selected.value, 10);
 
       if (currentStep < quizData.length - 1) {
         currentStep++;
         renderQuestion();
       } else {
-        alert("診断完了！結果画面へ遷移します。");
-        // location.href = "result.html"; // 結果ページへ遷移する場合
+        const totalScore = userScores.reduce((sum, score) => sum + score, 0);
+        alert(`診断完了！合計点数は ${totalScore} 点です。\n（結果画面は現在制作中）`);
       }
     });
 
@@ -152,7 +127,7 @@
       }
     });
 
-    // 初期表示
+    // 初期表示実行
     renderQuestion();
   </script>
 </body>

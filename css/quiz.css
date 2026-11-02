@@ -13,14 +13,17 @@ body {
   align-items: center;
   min-height: 100vh;
   background-color: #e0e0e0;
+  overflow: hidden;
 }
 
 /* メインコンテナ */
 .quiz-container {
   position: relative;
   width: 100%;
-  max-width: 900px;
+  max-width: 850px;
+  max-height: 95vh;
   aspect-ratio: 4 / 3;
+  background-image: url('../image/診断画面2.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -28,44 +31,34 @@ body {
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* 最初の質問（Q1）の背景 */
-.bg-first {
-  background-image: url('../image/first_shindan.png');
-}
-
-/* 2つ目以降の質問の背景 */
-.bg-shindan02 {
-  background-image: url('../image/shindan02.png');
-}
-
 /* プログレスバー */
 .progress-container {
   position: absolute;
-  top: 10%;
+  top: 7%;
   left: 14%;
   width: 72%;
-  height: 24px;
+  height: 20px;
   background-color: #e2e2e2;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
 }
 
 .progress-bar {
   height: 100%;
   background-color: #707070;
-  border-radius: 12px 0 0 12px;
+  border-radius: 10px 0 0 10px;
   transition: width 0.3s ease;
 }
 
 /* 質問ボックス（エメラルドグリーン） */
 .question-box {
   position: absolute;
-  top: 20%;
+  top: 15%;
   left: 17.5%;
   width: 65%;
-  padding: 16px 24px;
+  padding: 12px 20px;
   background-color: #16988f;
-  border-radius: 20px;
+  border-radius: 18px;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -74,32 +67,32 @@ body {
 }
 
 .question-number {
-  font-size: 1.6rem;
+  font-size: 1.4rem;
   font-weight: bold;
 }
 
 .question-text {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   letter-spacing: 0.5px;
 }
 
 /* 選択肢リスト */
 .options-list {
   position: absolute;
-  top: 40%;
+  top: 35%;
   left: 14%;
   width: 72%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .option-item {
   display: flex;
   align-items: center;
   background-color: rgba(255, 255, 255, 0.92);
-  padding: 12px 20px;
-  border-radius: 30px;
+  padding: 10px 18px;
+  border-radius: 25px;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
   user-select: none;
@@ -114,12 +107,12 @@ body {
 .option-item input[type="radio"] {
   appearance: none;
   -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   border: 2px solid #555555;
   border-radius: 50%;
   outline: none;
-  margin-right: 14px;
+  margin-right: 12px;
   cursor: pointer;
   position: relative;
   flex-shrink: 0;
@@ -135,66 +128,63 @@ body {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   background-color: #333333;
   border-radius: 50%;
 }
 
 .option-label {
-  font-size: 1.05rem;
+  font-size: 1rem;
   color: #333333;
 }
 
-/* 看板上のボタン共用スタイル */
-.nav-btn {
+/* 看板画像ボタン共通スタイル */
+.img-btn {
   position: absolute;
-  font-family: "Stick", sans-serif;
-  color: #ffffff;
-  background: transparent;
+  background: none;
   border: none;
-  letter-spacing: 1px;
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease, opacity 0.2s ease;
   cursor: pointer;
-  display: inline-block;
+  padding: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.nav-btn:hover {
+.img-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.img-btn:hover {
   transform: scale(1.08);
   opacity: 0.9;
 }
 
-/* 戻るボタン（shindan02の左看板） */
+/* 戻るボタン（左側の看板位置：ご希望のサイズ） */
 .btn-back {
-  bottom: 12.5%;
-  left: 35.5%;
-  font-size: 1.6rem;
+  bottom: 2.25%;
+  left: 29%;
+  width: 120px;
 }
 
-/* 次へボタン（shindan02の右看板） */
+/* 次へボタン（右側の看板位置：ご希望のサイズ） */
 .btn-next {
-  bottom: 12.5%;
-  right: 36.5%;
-  font-size: 1.6rem;
+  bottom: 2.25%;
+  right: 28.5%;
+  width: 120px;
 }
 
-/* 最初の質問（first_shindanの右看板） */
-.btn-next-first {
-  bottom: 12.5%;
-  right: 36.5%;
-  font-size: 1.6rem;
-}
-
-/* レスポンシブ対応 */
+/* スマホ表示向けレスポンシブ対応 */
 @media (max-width: 600px) {
-  .progress-container { top: 7%; left: 8%; width: 84%; height: 16px; }
-  .question-box { top: 15%; left: 8%; width: 84%; padding: 10px 14px; }
-  .question-number { font-size: 1.1rem; }
-  .question-text { font-size: 0.85rem; }
-  .options-list { top: 35%; left: 8%; width: 84%; gap: 8px; }
-  .option-item { padding: 8px 14px; }
-  .option-label { font-size: 0.8rem; }
-  .btn-back { bottom: 11.5%; left: 34%; font-size: 1.1rem; }
-  .btn-next, .btn-next-first { bottom: 11.5%; right: 35%; font-size: 1.1rem; }
+  .progress-container { top: 6%; left: 8%; width: 84%; height: 14px; }
+  .question-box { top: 12%; left: 8%; width: 84%; padding: 8px 12px; }
+  .question-number { font-size: 1rem; }
+  .question-text { font-size: 0.75rem; }
+  
+  .options-list { top: 28%; left: 8%; width: 84%; gap: 6px; }
+  .option-item { padding: 6px 12px; }
+  .option-label { font-size: 0.7rem; }
+
+  .btn-back { bottom: 2%; left: 25%; width: 75px; }
+  .btn-next { bottom: 2%; right: 25%; width: 75px; }
 }
