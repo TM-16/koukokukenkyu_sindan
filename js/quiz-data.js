@@ -63,7 +63,7 @@ const quizData = [
     number: "Q7",
     question: "？",
     options: [
-      { text: "oo", points: 4 },
+      { text: "ooo", points: 4 },
       { text: "oo", points: 3 },
       { text: "oo", points: 2 },
       { text: "oo", points: 1 }
