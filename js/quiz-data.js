@@ -3,9 +3,9 @@ const quizData = [
     number: "Q1",
     question: "普段の買い物や外出時の「エコ意識」について、一番近いのは？",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
+      { text: "エコバッグやマイボトルをほぼ毎日持ち歩いている。", points: 4 },
+      { text: "たまに気が向いた時や、家にあったら持っていく。", points: 3 },
+      { text: "レジ袋を買うことが多くあまり意識していない。", points: 2 },
       { text: "oo", points: 1 }
     ]
   },
@@ -13,50 +13,50 @@ const quizData = [
     number: "Q2",
     question: "学校や大学で飲み物を買うとき、マイボトルを持っている。あなたなら？",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "マイボトルを持っているので、使っている。", points: 4 },
+      { text: "荷物になるのでこともある使わないこと。", points: 3 },
+      { text: "忘れないように持っていく。", points: 2 },
+      { text: "飲みたいものが無いので、容器は気にしない。", points: 1 }
     ]
   },
   {
     number: "Q3",
     question: "出かける予定だったけど、天気予報を見ると近くの場所までなら歩いて行けそう！",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "天気が良ければ歩く。", points: 4 },
+      { text: "自転車で行く。", points: 3 },
+      { text: "いつもの移動手段を使う。", points: 2 },
+      { text: "面倒なのでを車を使う。", points: 1 }
     ]
   },
   {
     number: "Q4",
     question: "スマホの充電器が壊れた。あなたなら？",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "修理できるか調べる/専用BOXに回収", points: 4 },
+      { text: "新品を買う。", points: 3 },
+      { text: "机の奥にしまう。", points: 2 },
+      { text: "友達に貸し借りする。", points: 1 }
     ]
   },
   {
     number: "Q5",
     question: "家の中に使っていないものが増えてきた！",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "売ったり寄付したりする。", points: 4 },
+      { text: "まだ使えるものは誰かに譲る。", points: 3 },
+      { text: "とりあえずおいて置く。", points: 2 },
+      { text: "まとめて捨てる", points: 1 }
     ]
   },
   {
     number: "Q6",
     question: "「もったいない！」と思うのはどんなとき？",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "壊れてもないのに捨てられているのを見たとき。", points: 4 },
+      { text: "食べ物を残したとき。", points: 3 },
+      { text: "新品に買い替えたとき。", points: 2 },
+      { text: "あまり意識していない。", points: 1 }
     ]
   },
   {
@@ -93,10 +93,10 @@ const quizData = [
     number: "Q10",
     question: "将来、自分や家族が家を建てたり買ったりする時の選択肢として「太陽光パネル」はどう思う？ ",
     options: [
-      { text: "oo", points: 4 },
-      { text: "oo", points: 3 },
-      { text: "oo", points: 2 },
-      { text: "oo", points: 1 }
+      { text: "発電性能だけでなく「使い終わった後のリサイクル体制」まで確認して検討したい。", points: 4 },
+      { text: "発電性能だけを気にする。", points: 3 },
+      { text: "電気代が安くなるなら付けたいけど、捨てる時が面倒そう。", points: 2 },
+      { text: "あまり考えない。", points: 1 }
     ]
   },
 ];
