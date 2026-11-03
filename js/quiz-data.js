@@ -28,5 +28,75 @@ const quizData = [
       { text: "消し忘れることがよくある", points: 2 },
       { text: "家族や同居人に任せている", points: 1 }
     ]
-  }
+  },
+  {
+    number: "Q4",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q5",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q6",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q7",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q8",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q9",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
+  {
+    number: "Q10",
+    question: "？",
+    options: [
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
+    ]
+  },
 ];
