@@ -1,37 +1,37 @@
 const quizData = [
   {
     number: "Q1",
-    question: "「もったいない！」と思うのはどんなとき？",
+    question: "普段の買い物や外出時の「エコ意識」について、一番近いのは？",
     options: [
-      { text: "壊れていないのに捨てられているものを見たとき", points: 4 },
-      { text: "新商品に買い替えたとき", points: 3 },
-      { text: "食べ物を残したとき", points: 2 },
-      { text: "あまり気にしたことがない", points: 1 }
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
     ]
   },
   {
     number: "Q2",
-    question: "普段の買い物で意識していることは？",
+    question: "学校や大学で飲み物を買うとき、マイボトルを持っている。あなたなら？",
     options: [
-      { text: "マイバッグを持参する", points: 4 },
-      { text: "必要最小限のものだけ買う", points: 3 },
-      { text: "詰替え用・エコ包装を選ぶ", points: 2 },
-      { text: "特に意識していない", points: 1 }
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
     ]
   },
   {
     number: "Q3",
-    question: "部屋を出るとき、電気やエアコンはどうしてる？",
+    question: "出かける予定だったけど、天気予報を見ると近くの場所までなら歩いて行けそう！",
     options: [
-      { text: "こまめに必ず消す", points: 4 },
-      { text: "短時間の外出ならつけっぱなしのこともある", points: 3 },
-      { text: "消し忘れることがよくある", points: 2 },
-      { text: "家族や同居人に任せている", points: 1 }
+      { text: "oo", points: 4 },
+      { text: "oo", points: 3 },
+      { text: "oo", points: 2 },
+      { text: "oo", points: 1 }
     ]
   },
   {
     number: "Q4",
-    question: "？",
+    question: "スマホの充電器が壊れた。あなたなら？",
     options: [
       { text: "oo", points: 4 },
       { text: "oo", points: 3 },
@@ -41,7 +41,7 @@ const quizData = [
   },
   {
     number: "Q5",
-    question: "？",
+    question: "家の中に使っていないものが増えてきた！",
     options: [
       { text: "oo", points: 4 },
       { text: "oo", points: 3 },
@@ -51,7 +51,7 @@ const quizData = [
   },
   {
     number: "Q6",
-    question: "？",
+    question: "「もったいない！」と思うのはどんなとき？",
     options: [
       { text: "oo", points: 4 },
       { text: "oo", points: 3 },
@@ -91,7 +91,7 @@ const quizData = [
   },
   {
     number: "Q10",
-    question: "？",
+    question: "将来、自分や家族が家を建てたり買ったりする時の選択肢として「太陽光パネル」はどう思う？ ",
     options: [
       { text: "oo", points: 4 },
       { text: "oo", points: 3 },
