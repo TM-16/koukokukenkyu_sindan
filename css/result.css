@@ -1,0 +1,614 @@
+@charset "UTF-8";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Stick", sans-serif;
+  background-color: #dcdde1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+.result-container {
+  width: 100%;
+  max-width: 600px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  color: #333333;
+}
+
+/* 1. ヘッダー */
+.header-section {
+  padding: 20px 24px 15px;
+  background-color: #ffffff;
+  border-bottom: 2px solid #cccccc;
+}
+
+.type-prefix {
+  font-size: 1.1rem;
+  color: #555555;
+}
+
+.type-title {
+  font-size: 2.2rem;
+  color: #ff6a00;
+  margin-top: 4px;
+}
+
+/* 2. グリーンヒーローエリア */
+.green-hero-section {
+  background-color: #129789;
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-white-card {
+  background-color: #ffffff;
+  width: 90%;
+  padding: 20px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hero-char-box img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.hero-text-box {
+  text-align: right;
+}
+
+.recycle-label {
+  font-size: 1.2rem;
+  color: #ff6a00;
+}
+
+.recycle-value {
+  font-size: 3rem;
+  color: #333333;
+  line-height: 1;
+  margin-top: 6px;
+}
+
+/* 3. 薄黄色解説エリア */
+.yellow-intro-section {
+  background-color: #fef5d8;
+  padding: 24px 20px;
+}
+
+.summary-text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #444444;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.strength-share-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.strength-card {
+  background-color: #fff9e6;
+  border-radius: 30px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+}
+
+.strength-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.95rem;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.strength-circle .dots {
+  font-size: 0.8rem;
+  letter-spacing: -2px;
+}
+
+.strength-list {
+  list-style: none;
+  font-size: 0.75rem;
+  color: #555555;
+  line-height: 1.5;
+}
+
+/* ★丸角三角のシェアするボタン★ */
+.share-triangle-btn {
+  width: 100px;
+  height: 90px;
+  background-color: #f26522;
+  color: #ffffff;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  clip-path: path('M 12,8 L 88,41 Q 96,45 88,49 L 12,82 Q 4,86 4,74 L 4,16 Q 4,4 12,8 Z');
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.share-triangle-btn:hover {
+  background-color: #e05411;
+  transform: scale(1.05);
+}
+
+.share-triangle-btn span {
+  font-size: 0.75rem;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-left: -10px; /* 三角の左寄りにテキストを収める調整 */
+  white-space: nowrap;
+}
+
+/* 4. 森の背景エリア */
+.forest-section {
+  position: relative;
+  background-image: url('../image/森-背景.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px 20px 20px;
+  min-height: 360px;
+}
+
+.speech-bubble-box {
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 2px solid #ff6a00;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  max-width: 85%;
+  margin: 0 auto;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.bubble-title {
+  font-size: 1.15rem;
+  color: #ff6a00;
+  line-height: 1.4;
+}
+
+.bubble-sub {
+  font-size: 0.8rem;
+  color: #ff6a00;
+  margin: 4px 0 8px;
+}
+
+.bubble-desc {
+  font-size: 0.85rem;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.forest-char-box {
+  position: absolute;
+  bottom: 10px;
+  left: 30px;
+}
+
+.forest-char-img {
+  width: 130px;
+  height: 170px;
+  object-fit: contain;
+}
+
+/* 5. 太陽光パネルセクション */
+.panel-info-section {
+  background-color: #d8f3dc;
+  padding: 30px 20px;
+}
+
+.panel-header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.panel-sub-title {
+  font-size: 1rem;
+  color: #333333;
+}
+
+.panel-main-title {
+  font-size: 1.8rem;
+  color: #ff6a00;
+  margin-top: 4px;
+}
+
+.panel-card {
+  background-color: #ffffff;
+  border: 2px solid #ff6a00;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.panel-text {
+  flex: 1;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #444444;
+}
+
+.panel-img-box img {
+  width: 180px;
+  height: auto;
+}
+
+/* 6-1. タイムラインラッパー */
+.timeline-section-wrapper {
+  background-color: #f7f9fa;
+  padding: 30px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.lifespan-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 24px 16px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.lifespan-title {
+  font-size: 1.25rem;
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 24px;
+}
+
+.highlight-green {
+  color: #129789;
+}
+
+.timeline-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 40px;
+  left: 20px;
+  width: 2px;
+  background-color: #d8f3dc;
+  z-index: 1;
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  z-index: 2;
+}
+
+.step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.step-num-1 { background-color: #f1c40f; }
+.step-num-2 { background-color: #2ecc71; }
+.step-num-3 { background-color: #16a085; }
+
+.step-content {
+  flex: 1;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.step-content-yellow { background-color: #fffde7; }
+.step-content-green { background-color: #e8f8f5; border: 1px solid #d1f2eb; }
+
+.step-title {
+  font-size: 0.95rem;
+  color: #333333;
+  margin-bottom: 4px;
+}
+
+.step-desc {
+  font-size: 0.75rem;
+  color: #777777;
+  line-height: 1.4;
+}
+
+.sub-pill {
+  background-color: #ffffff;
+  border-radius: 20px;
+  padding: 8px 14px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.pill-arrow { color: #16a085; }
+.pill-text-green { color: #16a085; font-weight: bold; }
+.text-red { color: #e74c3c; font-weight: bold; }
+
+.anchor-nav-row {
+  display: flex;
+  gap: 12px;
+}
+
+.anchor-nav-btn {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.75rem;
+  color: #444444;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.arrow-icon {
+  width: 24px;
+  height: 24px;
+  background-color: #dcdde1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #555555;
+  flex-shrink: 0;
+}
+
+/* 6-2. 吹き出し〜リサイクル理由全体のマス目背景エリア (massume.png) */
+.grid-bg-section {
+  background-image: url('../image/massume.png') !important;
+  background-repeat: repeat !important;
+  background-position: top left !important;
+  background-color: transparent !important;
+  padding: 35px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* 妖精のワンポイント吹き出し */
+.fairy-comment-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 10px 0;
+}
+
+.comment-char-circle {
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.comment-char-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid #666666;
+  object-fit: cover;
+  background-color: #ffffff;
+}
+
+.comment-speech-bubble {
+  position: relative;
+  background-color: #ffffff;
+  border: 3px solid #ff7f50;
+  border-radius: 18px;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  color: #333333;
+  line-height: 1.5;
+  flex: 1;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.comment-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -12px;
+  transform: translateY(-50%);
+  border-width: 7px 12px 7px 0;
+  border-style: solid;
+  border-color: transparent #ff7f50 transparent transparent;
+}
+
+/* 背景を完全に透明化（白っぽさを除去） */
+.info-group-box {
+  background-color: transparent !important;
+  border-radius: 20px;
+  padding: 10px 0;
+  text-align: center;
+  box-shadow: none;
+}
+
+.group-title {
+  font-size: 1.3rem;
+  color: #129789;
+  margin-bottom: 6px;
+}
+
+.group-sub {
+  font-size: 0.8rem;
+  color: #777777;
+  margin-bottom: 18px;
+}
+
+/* めくれるカードアニメーション */
+.flip-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.flip-card {
+  perspective: 1000px;
+  height: 85px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.flip-card-front {
+  justify-content: space-between;
+}
+
+.card-bg-yellow { background-color: #fffde7; }
+.card-bg-cyan { background-color: #e0f2f1; }
+.card-bg-white { background-color: #ffffff; }
+
+/* 壁カード用イラスト画像スタイル */
+.card-icon-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.card-title { font-size: 1.15rem; color: #333333; flex: 1; text-align: left; margin-left: 15px; }
+
+.tap-badge {
+  background-color: #ffffff;
+  color: #888888;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.flip-card-back {
+  background-color: #129789;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  justify-content: center;
+  text-align: left;
+}
+
+/* 理由カード */
+.reason-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.reason-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.reason-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+/* 理由カード用イラスト画像スタイル */
+.reason-icon-img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.reason-title { font-size: 1.1rem; color: #333333; }
+
+.reason-text {
+  font-size: 0.85rem;
+  color: #555555;
+  line-height: 1.6;
+}
+
+.highlight-cyan { color: #00a896; font-weight: bold; }
+.highlight-orange { color: #ff7f50; font-weight: bold; }
+.highlight-green-bold { color: #2e7d32; font-weight: bold; }
+
+/* スマホ表示レスポンシブ対応 */
+@media (max-width: 600px) {
+  .hero-white-card { flex-direction: column; text-align: center; }
+  .hero-text-box { text-align: center; margin-top: 10px; }
+  .strength-share-row { flex-direction: row; }
+  .panel-card { flex-direction: column; }
+  .forest-char-box { position: static; text-align: center; margin-top: 15px; }
+  .anchor-nav-row { flex-direction: column; }
+  .fairy-comment-row { flex-direction: column; text-align: center; }
+  .comment-speech-bubble::before { display: none; }
+}
