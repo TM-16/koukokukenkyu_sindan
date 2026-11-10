@@ -1,5 +1,11 @@
 @charset "UTF-8";
 
+/* 1. スクロールの強制有効化 */
+html {
+    overflow-y: auto !important;
+    height: auto !important;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -9,20 +15,23 @@
 body {
     font-family: "Stick", sans-serif;
     background-color: #dcdde1;
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
     min-height: 100vh;
     padding: 20px 0;
+    overflow-y: auto !important;
+    height: auto !important;
+    position: relative;
+    touch-action: manipulation;
 }
 
 .result-container {
     width: 100%;
     max-width: 600px;
+    margin: 0 auto;
     background-color: #ffffff;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
+    overflow: visible !important;
     color: #333333;
+    position: relative;
 }
 
 /* 1. ヘッダー */
@@ -169,7 +178,7 @@ body {
 /* 4. 森の背景エリア */
 .forest-section {
     position: relative;
-    background-image: url('../image/森-背景.png');
+    background-image: url('../image/forest-bg.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -480,7 +489,7 @@ body {
     border-color: transparent #ff7f50 transparent transparent;
 }
 
-/* 背景を完全に透明化（白っぽさを除去） */
+/* 背景を完全に透明化 */
 .info-group-box {
     background-color: transparent !important;
     border-radius: 20px;
@@ -512,6 +521,7 @@ body {
     perspective: 1000px;
     height: 85px;
     cursor: pointer;
+    transform: translateZ(0); /* ブラウザ描画のバグ回避 */
 }
 
 .flip-card-inner {
@@ -555,7 +565,6 @@ body {
     background-color: #ffffff;
 }
 
-/* 壁カード用イラスト画像スタイル */
 .card-icon-img {
     width: 45px;
     height: 45px;
@@ -607,7 +616,6 @@ body {
     margin-bottom: 8px;
 }
 
-/* 理由カード用イラスト画像スタイル */
 .reason-icon-img {
     width: 36px;
     height: 36px;
