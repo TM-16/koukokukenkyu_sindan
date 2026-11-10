@@ -1,351 +1,338 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>#私のエコ妖精 - 診断結果</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>#私のエコ妖精 - 診断結果</title>
 
-    <!-- Google Fonts: Stick -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Stick&display=swap" rel="stylesheet">
+  <!-- Google Fonts: Stick -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Stick&display=swap" rel="stylesheet">
 
-    <!-- Google Fonts: Kiwi Maru -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/result.css">
+  <link rel="stylesheet" href="css/result.css">
 </head>
-
 <body>
 
-    <!-- 丸角三角を作るための非表示SVGフィルター定義 -->
-    <svg width="0" height="0" style="position:absolute;">
-        <defs>
-            <clipPath id="triangle-clip" clipPathUnits="objectBoundingBox">
-                <polygon points="0.1,0.05 0.9,0.5 0.1,0.95" />
-            </clipPath>
-        </defs>
-    </svg>
+  <!-- 丸角三角を作るための非表示SVGフィルター定義 -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <clipPath id="triangle-clip" clipPathUnits="objectBoundingBox">
+        <polygon points="0.1,0.05 0.9,0.5 0.1,0.95" />
+      </clipPath>
+    </defs>
+  </svg>
 
-    <div class="result-container">
+  <div class="result-container">
 
-        <!-- 1. ヘッダー: タイプ名 -->
-        <header class="header-section">
-            <p class="type-prefix">あなたは・・・</p>
-            <h1 id="fairy-type-title" class="type-title">タイプ名</h1>
-        </header>
+    <!-- 1. ヘッダー: タイプ名 -->
+    <header class="header-section">
+      <p class="type-prefix">あなたは・・・</p>
+      <h1 id="fairy-type-title" class="type-title">タイプ名</h1>
+    </header>
 
-        <!-- 2. グリーンエリア（キャラ画像とタイプ説明） -->
-        <section class="green-hero-section">
-            <div class="hero-white-card">
-                <div class="hero-char-box">
-                    <img id="fairy-main-img" class="char-img"
-                        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23e0e0e0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23666'>キャラ画像</text></svg>"
-                        alt="妖精キャラ">
-                </div>
-                <div class="hero-text-box">
-                    <p class="recycle-label">リサイクル度</p>
-                    <p id="recycle-rate" class="recycle-value">60%</p>
-                </div>
-            </div>
-        </section>
+    <!-- 2. グリーンエリア（キャラ画像とタイプ説明） -->
+    <section class="green-hero-section">
+      <div class="hero-white-card">
+        <div class="hero-char-box">
+          <img id="fairy-main-img" class="char-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23e0e0e0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23666'>キャラ画像</text></svg>" alt="妖精キャラ">
+        </div>
+        <div class="hero-text-box">
+          <p class="recycle-label">リサイクル度</p>
+          <p id="recycle-rate" class="recycle-value">60%</p>
+        </div>
+      </div>
+    </section>
 
-        <!-- 3. 薄黄色エリア（解説文 & 強み & シェアボタン） -->
-        <section class="yellow-intro-section">
-            <p id="fairy-summary-text" class="summary-text">
-                日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>
-                モノを大切にする気持ちが、すでに未来につながっています。<br>
-                おかげで妖精さんも元気そう！！
-            </p>
+    <!-- 3. 薄黄色エリア（解説文 & 強み & シェアボタン） -->
+    <section class="yellow-intro-section">
+      <p id="fairy-summary-text" class="summary-text">
+        日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>
+        モノを大切にする気持ちが、すでに未来につながっています。<br>
+        おかげで妖精さんも元気そう！！
+      </p>
 
-            <div class="strength-share-row">
-                <div class="strength-card">
-                    <div class="strength-circle">
-                        <span>強み</span>
-                        <span class="dots">・・・</span>
-                    </div>
-                    <ul id="strength-list" class="strength-list">
-                        <li>身近なことから行動できる</li>
-                        <li>周りにもいい影響を与えられる</li>
-                        <li>空気感を変える意識がある</li>
-                    </ul>
-                </div>
-
-                <!-- ★丸角三角のシェアするボタン -->
-                <a href="#" class="share-triangle-btn">
-                    <span>シェアする？</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- 4. 森の背景エリア（吹出し ＆ 立ち絵キャラ） -->
-        <section class="forest-section">
-            <div class="speech-bubble-box">
-                <p class="bubble-title">毎日の小さなリサイクル、<br>ありがとう</p>
-                <p class="bubble-sub">（結果によって書いてあることが変わる）</p>
-                <p class="bubble-desc">
-                    実は私たちが使っている「エネルギーの道具」もリサイクルが<br>
-                    必要な時代になってきてるんだ。
-                </p>
-            </div>
-
-            <div class="forest-char-box">
-                <img id="fairy-forest-img" class="forest-char-img"
-                    src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23d0d0d0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23555'>キャラ立ち絵</text></svg>"
-                    alt="妖精立ち絵">
-            </div>
-        </section>
-
-        <!-- 5. 太陽光パネルの説明ブロック -->
-        <section class="panel-info-section">
-            <div class="panel-header">
-                <p class="panel-sub-title">エネルギーの道具</p>
-                <h2 class="panel-main-title">＼ 太陽光パネル ／</h2>
-            </div>
-
-            <div class="panel-card">
-                <div class="panel-text">
-                    <p>
-                        太陽光パネルは、太陽の光を受けて電気を作る設備です。<br>
-                        太陽の光という自発のエネルギーを利用できるため、再生可能エネルギーの一つとして、住宅や施設など様々な場所で活用されています。<br>
-                        余った電力をパワーに変えることも・・・？
-                    </p>
-                </div>
-                <div class="panel-img-box">
-                    <img src="image/panel.png" alt="太陽光パネル">
-                </div>
-            </div>
-        </section>
-
-        <!-- 6-1. タイムラインラッパー -->
-        <div class="timeline-section-wrapper">
-            <div class="lifespan-card">
-                <h3 class="lifespan-title">そんな太陽光パネルにも <span class="highlight-green">寿命</span> があります</h3>
-
-                <div class="timeline-container">
-                    <div class="timeline-step">
-                        <div class="step-num step-num-1">1</div>
-                        <div class="step-content step-content-yellow">
-                            <h4 class="step-title">寿命約20年</h4>
-                            <p class="step-desc">いつまでも使えるわけではなく、いずれ役割を終える時が来ます。</p>
-                        </div>
-                    </div>
-
-                    <div class="timeline-step">
-                        <div class="step-num step-num-2">2</div>
-                        <div class="step-content step-content-green">
-                            <h4 class="step-title">太陽光パネルが抱える問題</h4>
-                            <div class="sub-pill">
-                                <span class="pill-arrow">➔</span> <span class="pill-text-green">大量廃棄問題</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="timeline-step">
-                        <div class="step-num step-num-3">3</div>
-                        <div class="step-content step-content-green">
-                            <h4 class="step-title">リサイクルをすることで<span class="text-red">埋め立て回避</span>、資材にもなる</h4>
-                            <div class="sub-pill">
-                                <span class="pill-arrow">➔</span> <span class="pill-text-green">持続可能な社会へ</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ナビゲーション（ボタン） -->
-            <div class="anchor-nav-row">
-                <a href="#why-hard" class="anchor-nav-btn">
-                    <span>でもなんでリサイクルされにくいんだろう？</span>
-                    <span class="arrow-icon">∨</span>
-                </a>
-                <a href="#why-good" class="anchor-nav-btn">
-                    <span>リサイクルした方がいい理由をもっと知る</span>
-                    <span class="arrow-icon">∨</span>
-                </a>
-            </div>
+      <div class="strength-share-row">
+        <div class="strength-card">
+          <div class="strength-circle">
+            <span>強み</span>
+            <span class="dots">・・・</span>
+          </div>
+          <ul id="strength-list" class="strength-list">
+            <li>身近なことから行動できる</li>
+            <li>周りにもいい影響を与えられる</li>
+            <li>空気感を変える意識がある</li>
+          </ul>
         </div>
 
-        <!-- 6-2. 吹き出し〜リサイクル理由全体のマス目背景エリア (massume.png) -->
-        <div class="grid-bg-section">
+        <!-- ★丸角三角のシェアするボタン -->
+        <a href="#" class="share-triangle-btn">
+          <span>シェアする？</span>
+        </a>
+      </div>
+    </section>
 
-            <!-- 妖精のワンポイント吹き出し -->
-            <div class="fairy-comment-row">
-                <div class="comment-char-circle">
-                    <img id="fairy-icon-img"
-                        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%23d35400'>ポップ</text></svg>"
-                        alt="妖精アイコン">
-                </div>
-                <div class="comment-speech-bubble">
-                    寿命が来たパネルって、なんでそのままリサイクルされにくいんだろう？
-                </div>
+    <!-- 4. 森の背景エリア（吹出し ＆ 立ち絵キャラ） -->
+    <section class="forest-section">
+      <div class="speech-bubble-box">
+        <p class="bubble-title">毎日の小さなリサイクル、<br>ありがとう</p>
+        <p class="bubble-sub">（結果によって書いてあることが変わる）</p>
+        <p class="bubble-desc">
+          実は私たちが使っている「エネルギーの道具」もリサイクルが<br>
+          必要な時代になってきてるんだ。
+        </p>
+      </div>
+
+      <div class="forest-char-box">
+        <img id="fairy-forest-img" class="forest-char-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23d0d0d0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23555'>キャラ立ち絵</text></svg>" alt="妖精立ち絵">
+      </div>
+    </section>
+
+    <!-- 5. 太陽光パネルの説明ブロック -->
+    <section class="panel-info-section">
+      <div class="panel-header">
+        <p class="panel-sub-title">エネルギーの道具</p>
+        <h2 class="panel-main-title">＼ 太陽光パネル ／</h2>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-text">
+          <p>
+            太陽光パネルは、太陽の光を受けて電気を作る設備です。<br>
+            太陽の光という自発のエネルギーを利用できるため、再生可能エネルギーの一つとして、住宅や施設など様々な場所で活用されています。<br>
+            余った電力をパワーに変えることも・・・？
+          </p>
+        </div>
+        <div class="panel-img-box">
+          <img src="image/panel.png" alt="太陽光パネル">
+        </div>
+      </div>
+    </section>
+
+    <!-- 6-1. タイムラインラッパー -->
+    <div class="timeline-section-wrapper">
+      <div class="lifespan-card">
+        <h3 class="lifespan-title">そんな太陽光パネルにも <span class="highlight-green">寿命</span> があります</h3>
+        
+        <div class="timeline-container">
+          <div class="timeline-step">
+            <div class="step-num step-num-1">1</div>
+            <div class="step-content step-content-yellow">
+              <h4 class="step-title">寿命約20年</h4>
+              <p class="step-desc">いつまでも使えるわけではなく、いずれ役割を終える時が来ます。</p>
             </div>
+          </div>
 
-            <!-- なんでリサイクルされにくい？ セクション -->
-            <section id="why-hard" class="info-group-box">
-                <h3 class="group-title">なんでリサイクルされにくい？ 🧐</h3>
-                <p class="group-sub">↓ カードをタップしてめくってね！ ↓</p>
+          <div class="timeline-step">
+            <div class="step-num step-num-2">2</div>
+            <div class="step-content step-content-green">
+              <h4 class="step-title">太陽光パネルが抱える問題</h4>
+              <div class="sub-pill">
+                <span class="pill-arrow">➔</span> <span class="pill-text-green">大量廃棄問題</span>
+              </div>
+            </div>
+          </div>
 
-                <div class="flip-cards-container">
-                    <!-- カード 1: 構造の壁 -->
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front card-bg-yellow">
-                                <img src="image/構造の壁イラスト 1.png" alt="構造の壁" class="card-icon-img">
-                                <h4 class="card-title">構造の壁</h4>
-                                <span class="tap-badge">Tap!</span>
-                            </div>
-                            <div class="flip-card-back">
-                                <p>ガラスや金属が強力に接着されており、分解や分別に高度な技術が必要です。</p>
-                            </div>
-                        </div>
-                    </div>
+          <div class="timeline-step">
+            <div class="step-num step-num-3">3</div>
+            <div class="step-content step-content-green">
+              <h4 class="step-title">リサイクルをすることで<span class="text-red">埋め立て回避</span>、資材にもなる</h4>
+              <div class="sub-pill">
+                <span class="pill-arrow">➔</span> <span class="pill-text-green">持続可能な社会へ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
-                    <!-- カード 2: コストの壁 -->
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front card-bg-cyan">
-                                <img src="image/コストの壁 イラスト1.png" alt="コストの壁" class="card-icon-img">
-                                <h4 class="card-title">コストの壁</h4>
-                                <span class="tap-badge">Tap!</span>
-                            </div>
-                            <div class="flip-card-back">
-                                <p>処分やリサイクル処理費用が高く、そのまま埋め立てられやすい課題があります。</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- カード 3: 情報の壁 -->
-                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
-                        <div class="flip-card-inner">
-                            <div class="flip-card-front card-bg-white">
-                                <img src="image/情報の壁イラスト 1.png" alt="情報の壁" class="card-icon-img">
-                                <h4 class="card-title">情報の壁</h4>
-                                <span class="tap-badge">Tap!</span>
-                            </div>
-                            <div class="flip-card-back">
-                                <p>適切なリサイクル業者や手放し方の情報がまだ十分に普及していません。</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- リサイクルした方がいい理由 セクション -->
-            <section id="why-good" class="info-group-box">
-                <h3 class="group-title">リサイクルした方がいい理由 ✨</h3>
-
-                <div class="reason-cards-container">
-                    <!-- 理由 1: お宝資源 -->
-                    <div class="reason-card">
-                        <div class="reason-header">
-                            <img src="image/お宝資源がたっぷりイラスト 1.png" alt="お宝資源" class="reason-icon-img">
-                            <h4 class="reason-title">お宝資源がたっぷり！</h4>
-                        </div>
-                        <p class="reason-text">
-                            銀、銅、シリコンなど、新しいパネルや電子機器に使える<strong class="highlight-cyan">レアメタル</strong>が取り出せる！
-                        </p>
-                    </div>
-
-                    <!-- 理由 2: ゴミ箱がいっぱいに -->
-                    <div class="reason-card">
-                        <div class="reason-header">
-                            <img src="image/ゴミ箱がいっぱいに... イラスト1.png" alt="ゴミ箱がいっぱいに" class="reason-icon-img">
-                            <h4 class="reason-title">ゴミ箱がいっぱいに…</h4>
-                        </div>
-                        <p class="reason-text">
-                            そのまま捨てるとかさばるから、<strong class="highlight-orange">未来のゴミ捨て場（埋め立て地）</strong>がなくなっちゃうのを防ぐよ！
-                        </p>
-                    </div>
-
-                    <!-- 理由 3: 有害物質を安全に処理 -->
-                    <div class="reason-card">
-                        <div class="reason-header">
-                            <img src="image/有害物質を安全に処理イラスト 1.png" alt="有害物質を安全に処理" class="reason-icon-img">
-                            <h4 class="reason-title">有害物質を安全に処理</h4>
-                        </div>
-                        <p class="reason-text">
-                            鉛などの物質が含まれていることもあるから、<strong class="highlight-green-bold">正しく処理して自然を守ろう！</strong>
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-        </div><!-- /.grid-bg-section -->
-
+      <!-- ナビゲーション（ボタン） -->
+      <div class="anchor-nav-row">
+        <a href="#why-hard" class="anchor-nav-btn">
+          <span>でもなんでリサイクルされにくいんだろう？</span>
+          <span class="arrow-icon">∨</span>
+        </a>
+        <a href="#why-good" class="anchor-nav-btn">
+          <span>リサイクルした方がいい理由をもっと知る</span>
+          <span class="arrow-icon">∨</span>
+        </a>
+      </div>
     </div>
 
-    <script>
-        const fairyTypes = {
-            pop: {
-                typeTitle: "ポップタイプ",
-                recycleRate: "85%",
-                summary: "日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>モノを大切にする気持ちが、すでに未来につながっています。<br>おかげで妖精さんも元気そう！！",
-                strengths: ["身近なことから行動できる", "周りにもいい影響を与えられる", "空気感を変える意識がある"],
-                mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ（明るい色）</text></svg>",
-                forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ立ち絵</text></svg>",
-                iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%23d35400'>ポップ</text></svg>"
-            },
-            normal: {
-                typeTitle: "ナチュラルタイプ",
-                recycleRate: "65%",
-                summary: "ほどよくエコな選択ができているあなた。<br>妖精さんも穏やかにのんびり過ごせています。",
-                strengths: ["バランスが良い意識", "無理なく継続できる", "素直な行動力"],
-                mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル</text></svg>",
-                forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル立ち絵</text></svg>",
-                iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%231b4332'>標準</text></svg>"
-            },
-            blue: {
-                typeTitle: "クールブルータイプ",
-                recycleRate: "40%",
-                summary: "少しもったいない行動が増えているかも？<br>妖精さんの体が青ざめてブルブル震えています。",
-                strengths: ["伸びしろが大きい", "気づけばすぐ変われる", "素直な性格"],
-                mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ</text></svg>",
-                forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ立ち絵</text></svg>",
-                iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%230984e3'>青め</text></svg>"
-            },
-            dark: {
-                typeTitle: "ダークタイプ",
-                recycleRate: "15%",
-                summary: "エコ度が下がって妖精がすっかり暗い色に落ち込んでしまいました。<br>今日からできる小さな節水・節電を試してみよう！",
-                strengths: ["これから学べる", "伸びしろ無限大", "変化を楽しめる"],
-                mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め</text></svg>",
-                forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め立ち絵</text></svg>",
-                iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%23ffffff'>暗め</text></svg>"
-            }
-        };
+    <!-- 6-2. 吹き出し〜リサイクル理由全体のマス目背景エリア (massume.png) -->
+    <div class="grid-bg-section">
+      
+      <!-- 妖精のワンポイント吹き出し -->
+      <div class="fairy-comment-row">
+        <div class="comment-char-circle">
+          <img id="fairy-icon-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%23d35400'>ポップ</text></svg>" alt="妖精アイコン">
+        </div>
+        <div class="comment-speech-bubble">
+          寿命が来たパネルって、なんでそのままリサイクルされにくいんだろう？
+        </div>
+      </div>
 
-        function initResult() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const score = parseInt(urlParams.get('score') || '80', 10);
+      <!-- なんでリサイクルされにくい？ セクション -->
+      <section id="why-hard" class="info-group-box">
+        <h3 class="group-title">なんでリサイクルされにくい？ 🧐</h3>
+        <p class="group-sub">↓ カードをタップしてめくってね！ ↓</p>
 
-            let key = 'pop';
-            if (score < 25) key = 'dark';
-            else if (score < 50) key = 'blue';
-            else if (score < 75) key = 'normal';
+        <div class="flip-cards-container">
+          <!-- カード 1: 構造の壁 -->
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front card-bg-yellow">
+                <img src="image/構造の壁イラスト 1.png" alt="構造の壁" class="card-icon-img">
+                <h4 class="card-title">構造の壁</h4>
+                <span class="tap-badge">Tap!</span>
+              </div>
+              <div class="flip-card-back">
+                <p>ガラスや金属が強力に接着されており、分解や分別に高度な技術が必要です。</p>
+              </div>
+            </div>
+          </div>
 
-            const data = fairyTypes[key];
+          <!-- カード 2: コストの壁 -->
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front card-bg-cyan">
+                <img src="image/コストの壁 イラスト1.png" alt="コストの壁" class="card-icon-img">
+                <h4 class="card-title">コストの壁</h4>
+                <span class="tap-badge">Tap!</span>
+              </div>
+              <div class="flip-card-back">
+                <p>処分やリサイクル処理費用が高く、そのまま埋め立てられやすい課題があります。</p>
+              </div>
+            </div>
+          </div>
 
-            document.getElementById('fairy-type-title').textContent = data.typeTitle;
-            document.getElementById('recycle-rate').textContent = data.recycleRate;
-            document.getElementById('fairy-summary-text').innerHTML = data.summary;
-            document.getElementById('fairy-main-img').src = data.mainImg;
-            document.getElementById('fairy-forest-img').src = data.forestImg;
-            document.getElementById('fairy-icon-img').src = data.iconImg;
+          <!-- カード 3: 情報の壁 -->
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-card-inner">
+              <div class="flip-card-front card-bg-white">
+                <img src="image/情報の壁イラスト 1.png" alt="情報の壁" class="card-icon-img">
+                <h4 class="card-title">情報の壁</h4>
+                <span class="tap-badge">Tap!</span>
+              </div>
+              <div class="flip-card-back">
+                <p>適切なリサイクル業者や手放し方の情報がまだ十分に普及していません。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-            const strengthList = document.getElementById('strength-list');
-            strengthList.innerHTML = '';
-            data.strengths.forEach(item => {
-                const li = document.createElement('li');
-                li.textContent = item;
-                strengthList.appendChild(li);
-            });
-        }
+      <!-- リサイクルした方がいい理由 セクション -->
+      <section id="why-good" class="info-group-box">
+        <h3 class="group-title">リサイクルした方がいい理由 ✨</h3>
 
-        window.addEventListener('DOMContentLoaded', initResult);
-    </script>
+        <div class="reason-cards-container">
+          <!-- 理由 1: お宝資源 -->
+          <div class="reason-card">
+            <div class="reason-header">
+              <img src="image/お宝資源がたっぷりイラスト 1.png" alt="お宝資源" class="reason-icon-img">
+              <h4 class="reason-title">お宝資源がたっぷり！</h4>
+            </div>
+            <p class="reason-text">
+              銀、銅、シリコンなど、新しいパネルや電子機器に使える<strong class="highlight-cyan">レアメタル</strong>が取り出せる！
+            </p>
+          </div>
+
+          <!-- 理由 2: ゴミ箱がいっぱいに -->
+          <div class="reason-card">
+            <div class="reason-header">
+              <img src="image/ゴミ箱がいっぱいに... イラスト1.png" alt="ゴミ箱がいっぱいに" class="reason-icon-img">
+              <h4 class="reason-title">ゴミ箱がいっぱいに…</h4>
+            </div>
+            <p class="reason-text">
+              そのまま捨てるとかさばるから、<strong class="highlight-orange">未来のゴミ捨て場（埋め立て地）</strong>がなくなっちゃうのを防ぐよ！
+            </p>
+          </div>
+
+          <!-- 理由 3: 有害物質を安全に処理 -->
+          <div class="reason-card">
+            <div class="reason-header">
+              <img src="image/有害物質を安全に処理イラスト 1.png" alt="有害物質を安全に処理" class="reason-icon-img">
+              <h4 class="reason-title">有害物質を安全に処理</h4>
+            </div>
+            <p class="reason-text">
+              鉛などの物質が含まれていることもあるから、<strong class="highlight-green-bold">正しく処理して自然を守ろう！</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.grid-bg-section -->
+
+  </div>
+
+  <script>
+    const fairyTypes = {
+      pop: {
+        typeTitle: "ポップタイプ",
+        recycleRate: "85%",
+        summary: "日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>モノを大切にする気持ちが、すでに未来につながっています。<br>おかげで妖精さんも元気そう！！",
+        strengths: ["身近なことから行動できる", "周りにもいい影響を与えられる", "空気感を変える意識がある"],
+        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ（明るい色）</text></svg>",
+        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ立ち絵</text></svg>",
+        iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%23d35400'>ポップ</text></svg>"
+      },
+      normal: {
+        typeTitle: "ナチュラルタイプ",
+        recycleRate: "65%",
+        summary: "ほどよくエコな選択ができているあなた。<br>妖精さんも穏やかにのんびり過ごせています。",
+        strengths: ["バランスが良い意識", "無理なく継続できる", "素直な行動力"],
+        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル</text></svg>",
+        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル立ち絵</text></svg>",
+        iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%231b4332'>標準</text></svg>"
+      },
+      blue: {
+        typeTitle: "クールブルータイプ",
+        recycleRate: "40%",
+        summary: "少しもったいない行動が増えているかも？<br>妖精さんの体が青ざめてブルブル震えています。",
+        strengths: ["伸びしろが大きい", "気づけばすぐ変われる", "素直な性格"],
+        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ</text></svg>",
+        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ立ち絵</text></svg>",
+        iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%230984e3'>青め</text></svg>"
+      },
+      dark: {
+        typeTitle: "ダークタイプ",
+        recycleRate: "15%",
+        summary: "エコ度が下がって妖精がすっかり暗い色に落ち込んでしまいました。<br>今日からできる小さな節水・節電を試してみよう！",
+        strengths: ["これから学べる", "伸びしろ無限大", "変化を楽しめる"],
+        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め</text></svg>",
+        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め立ち絵</text></svg>",
+        iconImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%23ffffff'>暗め</text></svg>"
+      }
+    };
+
+    function initResult() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const score = parseInt(urlParams.get('score') || '80', 10);
+
+      let key = 'pop';
+      if (score < 25) key = 'dark';
+      else if (score < 50) key = 'blue';
+      else if (score < 75) key = 'normal';
+
+      const data = fairyTypes[key];
+
+      document.getElementById('fairy-type-title').textContent = data.typeTitle;
+      document.getElementById('recycle-rate').textContent = data.recycleRate;
+      document.getElementById('fairy-summary-text').innerHTML = data.summary;
+      document.getElementById('fairy-main-img').src = data.mainImg;
+      document.getElementById('fairy-forest-img').src = data.forestImg;
+      document.getElementById('fairy-icon-img').src = data.iconImg;
+
+      const strengthList = document.getElementById('strength-list');
+      strengthList.innerHTML = '';
+      data.strengths.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        strengthList.appendChild(li);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', initResult);
+  </script>
 </body>
-
 </html>
