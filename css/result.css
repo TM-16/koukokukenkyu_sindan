@@ -91,6 +91,7 @@ body {
 }
 
 .summary-text {
+  font-family: "Kiwi Maru", serif;
   font-size: 0.95rem;
   line-height: 1.7;
   color: #444444;
