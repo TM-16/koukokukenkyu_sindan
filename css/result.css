@@ -100,11 +100,12 @@ body {
 }
 
 .summary-text {
-  font-size: 0.95rem;
-  line-height: 1.7;
-  color: #444444;
-  margin-bottom: 20px;
-  text-align: left;
+    font-family: "Kiwi Maru", sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #444444;
+    margin-bottom: 20px;
+    text-align: left;
 }
 
 .strength-share-row {
@@ -139,10 +140,11 @@ body {
 }
 
 .strength-list {
-  list-style: none;
-  font-size: 0.75rem;
-  color: #555555;
-  line-height: 1.5;
+    font-family: "Kiwi Maru", sans-serif;
+    list-style: none;
+    font-size: 0.75rem;
+    color: #555555;
+    line-height: 1.5;
 }
 
 /* ★丸角三角のシェアするボタン★ */
@@ -168,11 +170,11 @@ body {
 }
 
 .share-triangle-btn span {
-  font-size: 0.75rem;
-  font-weight: bold;
-  line-height: 1.2;
-  margin-left: -10px;
-  white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-left: -10px;
+    white-space: nowrap;
 }
 
 /* 4. 森の背景エリア */
@@ -260,10 +262,11 @@ body {
 }
 
 .panel-text {
-  flex: 1;
-  font-size: 0.8rem;
-  line-height: 1.6;
-  color: #444444;
+    font-family: "Kiwi Maru", sans-serif;
+    flex: 1;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: #444444;
 }
 
 .panel-img-box img {
@@ -356,16 +359,24 @@ body {
     padding: 14px 16px;
 }
 
-.step-content-yellow { background-color: #fffde7; }
-.step-content-green { background-color: #e8f8f5; border: 1px solid #d1f2eb; }
+.step-content-yellow {
+    background-color: #fffde7;
+}
+
+.step-content-green {
+    background-color: #e8f8f5;
+    border: 1px solid #d1f2eb;
+}
 
 .step-title {
+    font-family: "Kiwi Maru", sans-serif;
     font-size: 0.95rem;
     color: #333333;
     margin-bottom: 4px;
 }
 
 .step-desc {
+    font-family: "Kiwi Maru", sans-serif;
     font-size: 0.75rem;
     color: #777777;
     line-height: 1.4;
@@ -521,7 +532,8 @@ body {
     perspective: 1000px;
     height: 85px;
     cursor: pointer;
-    transform: translateZ(0); /* ブラウザ描画のバグ回避 */
+    transform: translateZ(0);
+    /* ブラウザ描画のバグ回避 */
 }
 
 .flip-card-inner {
@@ -537,16 +549,17 @@ body {
     transform: rotateY(180deg);
 }
 
-.flip-card-front, .flip-card-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  padding: 0 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 .flip-card-front {
@@ -572,7 +585,13 @@ body {
     flex-shrink: 0;
 }
 
-.card-title { font-size: 1.15rem; color: #333333; flex: 1; text-align: left; margin-left: 15px; }
+.card-title {
+    font-size: 1.15rem;
+    color: #333333;
+    flex: 1;
+    text-align: left;
+    margin-left: 15px;
+}
 
 .tap-badge {
     background-color: #ffffff;
@@ -584,13 +603,14 @@ body {
 }
 
 .flip-card-back {
-  background-color: #129789;
-  color: #ffffff;
-  transform: rotateY(180deg);
-  font-size: 0.85rem;
-  line-height: 1.5;
-  justify-content: center;
-  text-align: left;
+    font-family: "Kiwi Maru", sans-serif;
+    background-color: #129789;
+    color: #ffffff;
+    transform: rotateY(180deg);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    justify-content: center;
+    text-align: left;
 }
 
 /* 理由カード */
@@ -629,9 +649,10 @@ body {
 }
 
 .reason-text {
-  font-size: 0.85rem;
-  color: #555555;
-  line-height: 1.6;
+    font-family: "Kiwi Maru", sans-serif;
+    font-size: 0.85rem;
+    color: #555555;
+    line-height: 1.6;
 }
 
 .highlight-cyan {
