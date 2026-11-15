@@ -14,17 +14,17 @@
 </head>
 <body>
 
-  <!-- ★ハンバーガーメニューボタン -->
+  <!-- ハンバーガーメニューボタン -->
   <button id="hamburger-btn" class="hamburger-btn" aria-label="メニューを開く">
     <span></span>
     <span></span>
     <span></span>
   </button>
 
-  <!-- ★背景の暗幕（タップで閉じる） -->
+  <!-- 背景の暗幕（タップで閉じる） -->
   <div id="menu-overlay" class="menu-overlay"></div>
 
-  <!-- ★スライドメニュー本体 -->
+  <!-- スライドメニュー本体 -->
   <nav id="nav-drawer" class="nav-drawer">
     <p class="nav-drawer-title">#私のエコ妖精 MENU</p>
     <ul class="nav-drawer-list">
@@ -69,7 +69,7 @@
       </div>
     </section>
 
-    <!-- 3. 薄黄色エリア（解説文 & 強み & シェアボタン） -->
+    <!-- 3. 薄黄色エリア（解説文 & 強み & 保存・シェアボタン） -->
     <section class="yellow-intro-section">
       <p id="fairy-summary-text" class="summary-text">
         日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>
@@ -90,10 +90,15 @@
           </ul>
         </div>
 
-        <!-- 丸角三角のシェアするボタン -->
-        <a href="#" id="share-btn" class="share-triangle-btn">
-          <span>シェアする？</span>
-        </a>
+        <!-- 保存＆シェアボタン群 -->
+        <div class="action-triangle-group">
+          <a href="#" id="save-card-btn" class="save-triangle-btn">
+            <span>保存する？</span>
+          </a>
+          <a href="#" id="share-btn" class="share-triangle-btn">
+            <span>シェアする？</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -369,9 +374,11 @@
 
   </div>
 
+  <!-- カード保存モーダル用JSを読み込み -->
+  <script src="js/result-card.js"></script>
+
   <script>
     const fairyTypes = {
-      // 100%〜75%（元気）
       happy: {
         typeTitle: "ハッピーエコ妖精",
         summary: "日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>モノを大切にする気持ちが、すでに未来につながっています。<br>おかげで妖精さんも元気そう！！",
@@ -379,7 +386,6 @@
         strengths: ["身近なことから行動できる", "周りにもいい影響を与えられる", "空気感を変える意識がある"],
         charImg: "image/happy.png"
       },
-      // 74%〜50%（75未満）
       okay: {
         typeTitle: "マイペースエコ妖精",
         summary: "日常の中でリサイクルや環境のことを意識しているあなた。<br>モノを大切にする気持ちが、未来につながっています。<br>あともう一歩で妖精さんも元気になるかも！！",
@@ -387,7 +393,6 @@
         strengths: ["バランスよく行動できる", "無理なく継続できる", "環境への関心を持っている"],
         charImg: "image/okay.png"
       },
-      // 49%〜25%（50未満）
       down: {
         typeTitle: "のんびりエコ妖精",
         summary: "リサイクルや環境への意識が少しずつ芽生えているあなた。<br>身近なモノを大切にすることで、もっと環境に優しくなれるはず！<br>妖精さんもあなたの頑張りを待っているみたい！！",
@@ -395,7 +400,6 @@
         strengths: ["これからの伸びしろが大きい", "気づいたことからすぐ変われる", "素直な視点を持っている"],
         charImg: "image/down.png"
       },
-      // 24%以下（25未満）
       unhappy: {
         typeTitle: "おやすみエコ妖精",
         summary: "リサイクルや環境への意識がまだ低めなあなた。<br>身近なモノを大切にすることから始めてみよう！<br>あなたの小さな行動が、妖精さんを元気にする第一歩になるかも！！",
@@ -404,6 +408,8 @@
         charImg: "image/unhappy.png"
       }
     };
+
+    let currentResultData = null;
 
     function initResult() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -423,6 +429,7 @@
       }
 
       const data = fairyTypes[key];
+      currentResultData = { ...data, score };
 
       document.getElementById('fairy-type-title').textContent = data.typeTitle;
       document.getElementById('recycle-rate').textContent = `${score}%`;
@@ -446,7 +453,12 @@
       document.getElementById('share-btn').href = `https://twitter.com/intent/tweet?text=${shareText}`;
       document.getElementById('share-btn').target = "_blank";
 
-      // ★ハンバーガーメニューの開閉制御
+      // 保存モーダルの初期化
+      if (typeof setupSaveCardButton === 'function') {
+        setupSaveCardButton(() => currentResultData);
+      }
+
+      // ハンバーガーメニューの開閉制御
       const hamburgerBtn = document.getElementById('hamburger-btn');
       const navDrawer = document.getElementById('nav-drawer');
       const menuOverlay = document.getElementById('menu-overlay');
