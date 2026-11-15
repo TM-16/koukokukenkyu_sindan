@@ -14,6 +14,31 @@
 </head>
 <body>
 
+  <!-- ★ハンバーガーメニューボタン -->
+  <button id="hamburger-btn" class="hamburger-btn" aria-label="メニューを開く">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- ★背景の暗幕（タップで閉じる） -->
+  <div id="menu-overlay" class="menu-overlay"></div>
+
+  <!-- ★スライドメニュー本体 -->
+  <nav id="nav-drawer" class="nav-drawer">
+    <p class="nav-drawer-title">#私のエコ妖精 MENU</p>
+    <ul class="nav-drawer-list">
+      <li><a href="#top-result" class="nav-link">🧚 診断結果トップ</a></li>
+      <li><a href="#panel-info" class="nav-link">☀️ 太陽光パネルって？</a></li>
+      <li><a href="#lifespan-info" class="nav-link">⏳ パネルの寿命と課題</a></li>
+      <li><a href="#why-hard" class="nav-link">🧐 リサイクルされにくい壁</a></li>
+      <li><a href="#why-good" class="nav-link">✨ リサイクルした方がいい理由</a></li>
+      <li><a href="#our-action" class="nav-link">🌱 私たちにできること</a></li>
+      <li class="nav-divider"></li>
+      <li><a href="index.html" class="nav-link nav-retry">🔄 もう一回診断する</a></li>
+    </ul>
+  </nav>
+
   <!-- 丸角三角を作るための非表示SVGフィルター定義 -->
   <svg width="0" height="0" style="position:absolute;">
     <defs>
@@ -23,7 +48,7 @@
     </defs>
   </svg>
 
-  <div class="result-container">
+  <div id="top-result" class="result-container">
 
     <!-- 1. ヘッダー: タイプ名 -->
     <header class="header-section">
@@ -35,11 +60,11 @@
     <section class="green-hero-section">
       <div class="hero-white-card">
         <div class="hero-char-box">
-          <img id="fairy-main-img" class="char-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23e0e0e0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23666'>キャラ画像</text></svg>" alt="妖精キャラ">
+          <img id="fairy-main-img" class="char-img" src="image/happy.png" alt="妖精キャラ">
         </div>
         <div class="hero-text-box">
           <p class="recycle-label">リサイクル度</p>
-          <p id="recycle-rate" class="recycle-value">60%</p>
+          <p id="recycle-rate" class="recycle-value">80%</p>
         </div>
       </div>
     </section>
@@ -66,7 +91,7 @@
         </div>
 
         <!-- 丸角三角のシェアするボタン -->
-        <a href="#" class="share-triangle-btn">
+        <a href="#" id="share-btn" class="share-triangle-btn">
           <span>シェアする？</span>
         </a>
       </div>
@@ -75,8 +100,7 @@
     <!-- 4. 森の背景エリア（吹出し ＆ 立ち絵キャラ） -->
     <section class="forest-section">
       <div class="speech-bubble-box">
-        <p class="bubble-title">毎日の小さなリサイクル、<br>ありがとう</p>
-        <p class="bubble-sub">（結果によって書いてあることが変わる）</p>
+        <p id="forest-bubble-title" class="bubble-title">毎日の小さなリサイクル、<br>本当にありがとう！</p>
         <p class="bubble-desc">
           実は私たちが使っている「エネルギーの道具」もリサイクルが<br>
           必要な時代になってきてるんだ。
@@ -84,12 +108,12 @@
       </div>
 
       <div class="forest-char-box">
-        <img id="fairy-forest-img" class="forest-char-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23d0d0d0'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23555'>キャラ立ち絵</text></svg>" alt="妖精立ち絵">
+        <img id="fairy-forest-img" class="forest-char-img" src="image/happy.png" alt="妖精立ち絵">
       </div>
     </section>
 
     <!-- 5. 太陽光パネルの説明ブロック -->
-    <section class="panel-info-section">
+    <section id="panel-info" class="panel-info-section">
       <div class="panel-header">
         <p class="panel-sub-title">エネルギーの道具</p>
         <h2 class="panel-main-title">＼ 太陽光パネル ／</h2>
@@ -110,7 +134,7 @@
     </section>
 
     <!-- 6-1. タイムラインラッパー -->
-    <div class="timeline-section-wrapper">
+    <div id="lifespan-info" class="timeline-section-wrapper">
       <div class="lifespan-card">
         <h3 class="lifespan-title">そんな太陽光パネルにも <span class="highlight-green">寿命</span> があります</h3>
         
@@ -263,8 +287,8 @@
 
     </div><!-- /.grid-bg-section -->
 
-    <!-- ★7. 私たちにできること セクション（新規追加） -->
-    <section class="action-section">
+    <!-- 7. 私たちにできること セクション -->
+    <section id="our-action" class="action-section">
       <div class="action-heading-row">
         <span class="heading-line"></span>
         <h2 class="action-main-title">私たちにできること</h2>
@@ -274,7 +298,7 @@
       <!-- 項目 1: 知って・伝える -->
       <div class="action-item">
         <div class="gray-circle-frame">
-          <img src="image/知って伝える1.png" alt="知って・伝える" class="action-circle-img">
+          <img src="image/知って伝える1_丸ver.png" alt="知って・伝える" class="action-circle-img">
         </div>
         <div class="action-text-box">
           <h3 class="action-item-title">「知って・伝える」</h3>
@@ -287,7 +311,7 @@
       <!-- 項目 2: 環境のことを考えて「選択」 -->
       <div class="action-item reverse">
         <div class="gray-circle-frame">
-          <img src="image/選択1.png" alt="環境のことを考えて選択" class="action-circle-img">
+          <img src="image/選択_丸ver.png" alt="環境のことを考えて選択" class="action-circle-img">
         </div>
         <div class="action-text-box">
           <h3 class="action-item-title">環境のことを考えて<br>「選択」</h3>
@@ -300,7 +324,7 @@
       <!-- 項目 3: 「社会のルールづくり」に興味を持つ -->
       <div class="action-item">
         <div class="gray-circle-frame">
-          <img src="image/興味を持つ1.png" alt="社会のルールづくりに興味を持つ" class="action-circle-img">
+          <img src="image/興味をもつ1_丸ver.png" alt="社会のルールづくりに興味を持つ" class="action-circle-img">
         </div>
         <div class="action-text-box">
           <h3 class="action-item-title">「社会のルールづくり」<br>に興味を持つ</h3>
@@ -311,7 +335,7 @@
       </div>
     </section>
 
-    <!-- ★8. フィナーレの森セクション（新規追加） -->
+    <!-- 8. フィナーレの森セクション -->
     <section class="ending-forest-section">
       <div class="ending-bubble">
         <p>
@@ -322,14 +346,14 @@
         </p>
       </div>
       <div class="ending-char-box">
-        <img id="ending-fairy-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='160'><rect width='130' height='160' fill='%23ffda66' rx='16'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='12' fill='%23d35400'>妖精立ち絵</text></svg>" alt="妖精キャラクター">
+        <img id="ending-fairy-img" src="image/happy.png" alt="妖精キャラクター">
       </div>
     </section>
 
-    <!-- ★9. フッターエリア（新規追加） -->
+    <!-- 9. フッターエリア -->
     <footer class="result-footer">
       <div class="footer-left">
-        <img id="footer-fairy-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><circle cx='45' cy='45' r='45' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='11' fill='%230984e3'>妖精アイコン</text></svg>" alt="ミニ妖精">
+        <img id="footer-fairy-img" src="image/happy.png" alt="ミニ妖精">
       </div>
       <div class="footer-center">
         <span class="retry-label">もう一回診断する？</span>
@@ -347,62 +371,68 @@
 
   <script>
     const fairyTypes = {
-      pop: {
-        typeTitle: "ポップタイプ",
-        recycleRate: "85%",
+      // 100%〜75%（元気）
+      happy: {
+        typeTitle: "ハッピーエコ妖精",
         summary: "日常の中でリサイクルや環境のことを意識する習慣があるあなた。<br>モノを大切にする気持ちが、すでに未来につながっています。<br>おかげで妖精さんも元気そう！！",
+        bubbleTitle: "毎日の小さなリサイクル、<br>本当にありがとう！",
         strengths: ["身近なことから行動できる", "周りにもいい影響を与えられる", "空気感を変える意識がある"],
-        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ（明るい色）</text></svg>",
-        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23ffda66'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23d35400'>ポップ立ち絵</text></svg>",
-        iconImg: "image/wre.png"
+        charImg: "image/happy.png"
       },
-      normal: {
-        typeTitle: "ナチュラルタイプ",
-        recycleRate: "65%",
-        summary: "ほどよくエコな選択ができているあなた。<br>妖精さんも穏やかにのんびり過ごせています。",
-        strengths: ["バランスが良い意識", "無理なく継続できる", "素直な行動力"],
-        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル</text></svg>",
-        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23a8e6cf'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%231b4332'>ナチュラル立ち絵</text></svg>",
-        iconImg: "image/wre.png"
+      // 74%〜50%（75未満）
+      okay: {
+        typeTitle: "マイペースエコ妖精",
+        summary: "日常の中でリサイクルや環境のことを意識しているあなた。<br>モノを大切にする気持ちが、未来につながっています。<br>あともう一歩で妖精さんも元気になるかも！！",
+        bubbleTitle: "いつもエコな意識、<br>ありがとう！",
+        strengths: ["バランスよく行動できる", "無理なく継続できる", "環境への関心を持っている"],
+        charImg: "image/okay.png"
       },
-      blue: {
-        typeTitle: "クールブルータイプ",
-        recycleRate: "40%",
-        summary: "少しもったいない行動が増えているかも？<br>妖精さんの体が青ざめてブルブル震えています。",
-        strengths: ["伸びしろが大きい", "気づけばすぐ変われる", "素直な性格"],
-        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ</text></svg>",
-        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%2374b9ff'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%230984e3'>青いめ立ち絵</text></svg>",
-        iconImg: "image/wre.png"
+      // 49%〜25%（50未満）
+      down: {
+        typeTitle: "のんびりエコ妖精",
+        summary: "リサイクルや環境への意識が少しずつ芽生えているあなた。<br>身近なモノを大切にすることで、もっと環境に優しくなれるはず！<br>妖精さんもあなたの頑張りを待っているみたい！！",
+        bubbleTitle: "少しずつ一緒に、<br>エコを始めてみよう！",
+        strengths: ["これからの伸びしろが大きい", "気づいたことからすぐ変われる", "素直な視点を持っている"],
+        charImg: "image/down.png"
       },
-      dark: {
-        typeTitle: "ダークタイプ",
-        recycleRate: "15%",
-        summary: "エコ度が下がって妖精がすっかり暗い色に落ち込んでしまいました。<br>今日からできる小さな節水・節電を試してみよう！",
-        strengths: ["これから学べる", "伸びしろ無限大", "変化を楽しめる"],
-        mainImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め</text></svg>",
-        forestImg: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='180'><rect width='140' height='180' fill='%23636e72'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='14' fill='%23ffffff'>暗め立ち絵</text></svg>",
-        iconImg: "image/wre.png"
+      // 24%以下（25未満）
+      unhappy: {
+        typeTitle: "おやすみエコ妖精",
+        summary: "リサイクルや環境への意識がまだ低めなあなた。<br>身近なモノを大切にすることから始めてみよう！<br>あなたの小さな行動が、妖精さんを元気にする第一歩になるかも！！",
+        bubbleTitle: "今日からできるエコ、<br>一緒に探してみよう！",
+        strengths: ["新しい発見がたくさんある", "変化を楽しめる", "小さな一歩が大きな力になる"],
+        charImg: "image/unhappy.png"
       }
     };
 
     function initResult() {
       const urlParams = new URLSearchParams(window.location.search);
-      const score = parseInt(urlParams.get('score') || '80', 10);
+      let score = parseInt(urlParams.get('score'), 10);
+      if (isNaN(score)) score = 80;
+      score = Math.max(0, Math.min(100, score));
 
-      let key = 'pop';
-      if (score < 25) key = 'dark';
-      else if (score < 50) key = 'blue';
-      else if (score < 75) key = 'normal';
+      let key = 'happy';
+      if (score < 25) {
+        key = 'unhappy';
+      } else if (score < 50) {
+        key = 'down';
+      } else if (score < 75) {
+        key = 'okay';
+      } else {
+        key = 'happy';
+      }
 
       const data = fairyTypes[key];
 
       document.getElementById('fairy-type-title').textContent = data.typeTitle;
-      document.getElementById('recycle-rate').textContent = data.recycleRate;
+      document.getElementById('recycle-rate').textContent = `${score}%`;
       document.getElementById('fairy-summary-text').innerHTML = data.summary;
-      document.getElementById('fairy-main-img').src = data.mainImg;
-      document.getElementById('fairy-forest-img').src = data.forestImg;
-      document.getElementById('fairy-icon-img').src = data.iconImg;
-      document.getElementById('ending-fairy-img').src = data.forestImg;
+      document.getElementById('forest-bubble-title').innerHTML = data.bubbleTitle;
+
+      document.getElementById('fairy-main-img').src = data.charImg;
+      document.getElementById('fairy-forest-img').src = data.charImg;
+      document.getElementById('ending-fairy-img').src = data.charImg;
+      document.getElementById('footer-fairy-img').src = data.charImg;
 
       const strengthList = document.getElementById('strength-list');
       strengthList.innerHTML = '';
@@ -411,6 +441,32 @@
         li.textContent = item;
         strengthList.appendChild(li);
       });
+
+      const shareText = encodeURIComponent(`私のエコ妖精診断は「${data.typeTitle}」（リサイクル度 ${score}%）でした！ #私のエコ妖精`);
+      document.getElementById('share-btn').href = `https://twitter.com/intent/tweet?text=${shareText}`;
+      document.getElementById('share-btn').target = "_blank";
+
+      // ★ハンバーガーメニューの開閉制御
+      const hamburgerBtn = document.getElementById('hamburger-btn');
+      const navDrawer = document.getElementById('nav-drawer');
+      const menuOverlay = document.getElementById('menu-overlay');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      function toggleMenu() {
+        hamburgerBtn.classList.toggle('active');
+        navDrawer.classList.toggle('open');
+        menuOverlay.classList.toggle('open');
+      }
+
+      function closeMenu() {
+        hamburgerBtn.classList.remove('active');
+        navDrawer.classList.remove('open');
+        menuOverlay.classList.remove('open');
+      }
+
+      hamburgerBtn.addEventListener('click', toggleMenu);
+      menuOverlay.addEventListener('click', closeMenu);
+      navLinks.forEach(link => link.addEventListener('click', closeMenu));
     }
 
     window.addEventListener('DOMContentLoaded', initResult);
