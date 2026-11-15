@@ -52,6 +52,8 @@
     <script>
         let currentStep = 0;
         const userScores = [];
+        // 質問ごとのシャッフル済み選択肢を保持する配列（「戻る」を押しても順番が変わらないようにするため）
+        const shuffledOptionsList = [];
 
         const progressBar = document.getElementById("progress-bar");
         const qNumberEl = document.getElementById("question-number");
@@ -60,6 +62,16 @@
         const btnBack = document.getElementById("btn-back");
         const btnNext = document.getElementById("btn-next");
 
+        // 配列をランダムに並び替える関数（Fisher-Yatesシャッフル）
+        function shuffleArray(array) {
+            const copy = [...array];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
         function renderQuestion() {
             if (typeof quizData === "undefined" || quizData.length === 0) {
                 qTextEl.textContent = "質問データが読み込めません。js/quiz-data.js を確認してください。";
@@ -67,6 +79,12 @@
             }
 
             const data = quizData[currentStep];
+
+            // 初回表示時のみ選択肢をシャッフルして保存
+            if (!shuffledOptionsList[currentStep]) {
+                shuffledOptionsList[currentStep] = shuffleArray(data.options);
+            }
+            const currentOptions = shuffledOptionsList[currentStep];
 
             // 1. 進捗バーの更新
             const progressPercent = ((currentStep + 1) / quizData.length) * 100;
@@ -79,9 +97,9 @@
             // 3. 戻るボタンの表示切り替え
             btnBack.style.display = currentStep === 0 ? "none" : "block";
 
-            // 4. 選択肢の描画
+            // 4. 選択肢の描画（シャッフル済みの順番で表示）
             optionsListEl.innerHTML = "";
-            data.options.forEach((option) => {
+            currentOptions.forEach((option) => {
                 const label = document.createElement("label");
                 label.className = "option-item";
 
