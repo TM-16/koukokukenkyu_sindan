@@ -242,8 +242,8 @@ body {
 }
 
 .hero-char-box img {
-    width: 150px;
-    height: 150px;
+    width: 220px;
+    height: 220px;
     object-fit: contain;
     filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
     animation: fairyFloat 3.4s ease-in-out infinite;
@@ -1369,8 +1369,8 @@ body {
     }
 
     .hero-char-box img {
-        width: 135px;
-        height: 135px;
+        width: 250px;
+        height: 250px;
     }
 
     .hero-text-box {
