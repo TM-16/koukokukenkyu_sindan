@@ -250,7 +250,7 @@
         </div>
       </section>
 
-      <!-- リサイクルした方がいい理由 セクション -->
+      <!-- リサイクルした方がいい理由 セクション（ユーザーメリット追加版） -->
       <section id="why-good" class="info-group-box">
         <h3 class="group-title">リサイクルした方がいい理由 ✨</h3>
 
@@ -264,6 +264,10 @@
             <p class="reason-text">
               銀、銅、シリコンなど、新しいパネルや電子機器に使える<strong class="highlight-cyan">レアメタル</strong>が取り出せる！
             </p>
+            <div class="benefit-pill benefit-cyan">
+              <span class="benefit-arrow">➔</span>
+              <span>ここに文字はいります。</span>
+            </div>
           </div>
 
           <!-- 理由 2: ゴミ箱がいっぱいに -->
@@ -275,6 +279,10 @@
             <p class="reason-text">
               そのまま捨てるとかさばるから、<strong class="highlight-orange">未来のゴミ捨て場（埋め立て地）</strong>がなくなっちゃうのを防ぐよ！
             </p>
+            <div class="benefit-pill benefit-orange">
+              <span class="benefit-arrow">➔</span>
+              <span>ここに文字が入ります。</span>
+            </div>
           </div>
 
           <!-- 理由 3: 有害物質を安全に処理 -->
@@ -286,6 +294,10 @@
             <p class="reason-text">
               鉛などの物質が含まれていることもあるから、<strong class="highlight-green-bold">正しく処理して自然を守ろう！</strong>
             </p>
+            <div class="benefit-pill benefit-green">
+              <span class="benefit-arrow">➔</span>
+              <span>ここに文字が入ります。</span>
+            </div>
           </div>
         </div>
       </section>
@@ -374,7 +386,7 @@
 
   </div>
 
-  <!-- カード保存モーダル用JSを読み込み -->
+  <!-- カード保存用JSを読み込み -->
   <script src="js/result-card.js"></script>
 
   <script>
@@ -453,7 +465,7 @@
       document.getElementById('share-btn').href = `https://twitter.com/intent/tweet?text=${shareText}`;
       document.getElementById('share-btn').target = "_blank";
 
-      // 保存モーダルの初期化
+      // 保存ボタンの初期化
       if (typeof setupSaveCardButton === 'function') {
         setupSaveCardButton(() => currentResultData);
       }

@@ -938,6 +938,43 @@ body {
 .highlight-orange { color: #ff7f50; font-weight: bold; }
 .highlight-green-bold { color: #2e7d32; font-weight: bold; }
 
+/* 「リサイクルした方がいい理由」内のユーザーメリット用ピル */
+.benefit-pill {
+    font-family: "Kiwi Maru", sans-serif;
+    margin-top: 12px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.45;
+}
+
+.benefit-arrow {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.benefit-cyan {
+    background-color: #eef9f8;
+    border: 1.5px solid #bfe8e3;
+    color: #0e7a6e;
+}
+
+.benefit-orange {
+    background-color: #fff5f0;
+    border: 1.5px solid #ffd5c2;
+    color: #d9531e;
+}
+
+.benefit-green {
+    background-color: #eef7ef;
+    border: 1.5px solid #c3e4c6;
+    color: #256829;
+}
+
 /* 7. 私たちにできること セクション */
 .action-section {
     background: linear-gradient(180deg, #fdf6d8 0%, #fcf0c2 100%);
@@ -1510,6 +1547,12 @@ body {
     }
 
     .flip-card-back {
+        font-size: 0.8rem;
+    }
+
+    .benefit-pill {
+        border-radius: 16px;
+        padding: 10px 14px;
         font-size: 0.8rem;
     }
 
