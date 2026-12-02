@@ -26,12 +26,13 @@ function setupSaveCardButton(getCurrentResultData) {
         ? domImg
         : await loadPlainImage(data.charImg);
 
-      const pngUrl = await renderCardToPng(data, charImg);
+      // QRコード画像を読み込み
+      const qrImg = await loadPlainImage('image/太陽光診断.jpg');
+
+      const pngUrl = await renderCardToPng(data, charImg, qrImg);
       triggerDownload(pngUrl, `my-eco-fairy_${data.score}percent.png`);
 
     } catch (err) {
-      // file:/// で直接開いている場合のブラウザセキュリティ制限（SecurityError）対策
-      // 直接開いてる場合画像は保存できません。
       console.warn('ローカルファイル制限のためファイル選択フォールバックを起動します:', err);
       alert(
         '画像の取得に失敗しました。\n' +
@@ -46,7 +47,7 @@ function setupSaveCardButton(getCurrentResultData) {
 }
 
 // カード全体をCanvasに描画してDataURLを返す
-async function renderCardToPng(data, charImg) {
+async function renderCardToPng(data, charImg, qrImg) {
   const size = 1080;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -131,9 +132,9 @@ async function renderCardToPng(data, charImg) {
 
   // 7. 下部：強みボックス
   const boxX = 104;
-  const boxY = 748;
+  const boxY = 738;
   const boxW = size - 208;
-  const boxH = 195;
+  const boxH = 182;
 
   drawRoundRect(ctx, boxX, boxY, boxW, boxH, 32);
   ctx.fillStyle = '#ffffff';
@@ -146,7 +147,7 @@ async function renderCardToPng(data, charImg) {
   const badgeCenterY = boxY + boxH / 2;
   ctx.fillStyle = '#e8f6ef';
   ctx.beginPath();
-  ctx.arc(badgeCenterX, badgeCenterY, 48, 0, Math.PI * 2);
+  ctx.arc(badgeCenterX, badgeCenterY, 46, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.fillStyle = '#2e7d32';
@@ -155,19 +156,36 @@ async function renderCardToPng(data, charImg) {
   ctx.fillText('強み', badgeCenterX, badgeCenterY + 11);
 
   ctx.fillStyle = '#444444';
-  ctx.font = '500 28px "Kiwi Maru", sans-serif';
+  ctx.font = '500 27px "Kiwi Maru", sans-serif';
   ctx.textAlign = 'left';
   data.strengths.forEach((item, index) => {
-    ctx.fillText(`✦ ${item}`, boxX + 160, boxY + 56 + index * 49);
+    ctx.fillText(`✦ ${item}`, boxX + 156, boxY + 52 + index * 46);
   });
 
   // 8. 最下部ハッシュタグ
   ctx.fillStyle = '#129789';
-  ctx.font = 'bold 30px "Stick", sans-serif';
+  ctx.font = 'bold 28px "Stick", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('#私のエコ妖精', size / 2, 992);
+  ctx.fillText('#私のエコ妖精', size / 2, 982);
 
-  // ここでセキュリティ制限があるとエラーが投げられる
+  // 9. 右下にQRコードを控えめに配置（読み取り精度を保つため白背景枠付き）
+  if (qrImg && qrImg.naturalWidth > 0) {
+    const qrSize = 72;
+    const qrPad = 6;
+    const qrBoxSize = qrSize + qrPad * 2;
+    const qrX = pad + cardW - qrBoxSize - 24;
+    const qrY = pad + cardH - qrBoxSize - 16;
+
+    drawRoundRect(ctx, qrX, qrY, qrBoxSize, qrBoxSize, 10);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#e6d7b0';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    ctx.drawImage(qrImg, qrX + qrPad, qrY + qrPad, qrSize, qrSize);
+  }
+
   return canvas.toDataURL('image/png');
 }
 
@@ -183,7 +201,7 @@ function openLocalImagePickerFallback(data) {
     reader.onload = () => {
       const img = new Image();
       img.onload = async () => {
-        const pngUrl = await renderCardToPng(data, img);
+        const pngUrl = await renderCardToPng(data, img, null);
         triggerDownload(pngUrl, `my-eco-fairy_${data.score}percent.png`);
       };
       img.src = reader.result;

@@ -250,7 +250,7 @@
         </div>
       </section>
 
-      <!-- リサイクルした方がいい理由 セクション（ユーザーメリット追加版） -->
+      <!-- リサイクルした方がいい理由 セクション -->
       <section id="why-good" class="info-group-box">
         <h3 class="group-title">リサイクルした方がいい理由 ✨</h3>
 
@@ -266,7 +266,7 @@
             </p>
             <div class="benefit-pill benefit-cyan">
               <span class="benefit-arrow">➔</span>
-              <span>ここに文字はいります。</span>
+              <span>スマホや家電の材料を国内でまかなえて、製品の値上がりも防げる！</span>
             </div>
           </div>
 
@@ -281,7 +281,7 @@
             </p>
             <div class="benefit-pill benefit-orange">
               <span class="benefit-arrow">➔</span>
-              <span>ここに文字が入ります。</span>
+              <span>緑や公園が減らず、これからも気持ちよく暮らせる街を守れる！</span>
             </div>
           </div>
 
@@ -296,7 +296,7 @@
             </p>
             <div class="benefit-pill benefit-green">
               <span class="benefit-arrow">➔</span>
-              <span>ここに文字が入ります。</span>
+              <span>きれいな水や空気、安全な食べ物（農作物）をずっと安心して楽しめる！</span>
             </div>
           </div>
         </div>
@@ -386,10 +386,51 @@
 
   </div>
 
+  <!-- シェア先選択モーダル -->
+  <div id="share-modal" class="share-modal-overlay" aria-hidden="true">
+    <div class="share-modal-box">
+      <h3 class="share-modal-title">診断結果をシェアする ✨</h3>
+      <p class="share-modal-sub">送るアプリを選んでね！</p>
+
+      <div class="share-app-grid">
+        <a id="share-line" href="#" target="_blank" rel="noopener noreferrer" class="share-app-item share-line">
+          <span class="share-app-badge">LINE</span>
+          <span class="share-app-name">LINEで送る</span>
+        </a>
+        <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="share-app-item share-x">
+          <span class="share-app-badge">𝕏</span>
+          <span class="share-app-name">X (Twitter)</span>
+        </a>
+        <button type="button" id="share-discord" class="share-app-item share-discord">
+          <span class="share-app-badge">Discord</span>
+          <span class="share-app-name">コピーして開く</span>
+        </button>
+        <button type="button" id="share-instagram" class="share-app-item share-insta">
+          <span class="share-app-badge">Insta</span>
+          <span class="share-app-name">文章をコピー</span>
+        </button>
+        <button type="button" id="share-copy-url" class="share-app-item share-copy">
+          <span class="share-app-badge">🔗</span>
+          <span class="share-app-name">リンクコピー</span>
+        </button>
+        <button type="button" id="share-native" class="share-app-item share-more">
+          <span class="share-app-badge">•••</span>
+          <span class="share-app-name">その他アプリ</span>
+        </button>
+      </div>
+
+      <p id="share-toast" class="share-toast"></p>
+
+      <button type="button" id="share-modal-close" class="share-modal-close-btn">とじる</button>
+    </div>
+  </div>
+
   <!-- カード保存用JSを読み込み -->
   <script src="js/result-card.js"></script>
 
   <script>
+    const SITE_SHARE_URL = "https://tm-16.github.io/koukokukenkyu_sindan/";
+
     const fairyTypes = {
       happy: {
         typeTitle: "ハッピーエコ妖精",
@@ -422,6 +463,21 @@
     };
 
     let currentResultData = null;
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(text);
+      }
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return Promise.resolve();
+    }
 
     function initResult() {
       const urlParams = new URLSearchParams(window.location.search);
@@ -461,9 +517,87 @@
         strengthList.appendChild(li);
       });
 
-      const shareText = encodeURIComponent(`私のエコ妖精診断は「${data.typeTitle}」（リサイクル度 ${score}%）でした！ #私のエコ妖精`);
-      document.getElementById('share-btn').href = `https://twitter.com/intent/tweet?text=${shareText}`;
-      document.getElementById('share-btn').target = "_blank";
+      // シェアモーダル設定
+      const shareMessage = `私のエコ妖精診断は「${data.typeTitle}」（リサイクル度 ${score}%）でした！ #私のエコ妖精`;
+      const fullShareText = `${shareMessage}\n${SITE_SHARE_URL}`;
+
+      const shareBtn = document.getElementById('share-btn');
+      const shareModal = document.getElementById('share-modal');
+      const shareModalClose = document.getElementById('share-modal-close');
+      const shareToast = document.getElementById('share-toast');
+
+      function showToast(msg) {
+        shareToast.textContent = msg;
+        shareToast.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          shareToast.classList.remove('show');
+        }, 2800);
+      }
+
+      // LINE & X リンク設定
+      document.getElementById('share-line').href =
+        `https://line.me/R/share?text=${encodeURIComponent(fullShareText)}`;
+      document.getElementById('share-x').href =
+        `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareMessage)}&url=${encodeURIComponent(SITE_SHARE_URL)}`;
+
+      // Discord（テキスト＋URLをコピーしてDiscordを開く）
+      document.getElementById('share-discord').addEventListener('click', () => {
+        copyTextToClipboard(fullShareText).then(() => {
+          showToast('結果とURLをコピーしました！Discordに貼り付けてね');
+          window.open('https://discord.com/channels/@me', '_blank', 'noopener,noreferrer');
+        });
+      });
+
+      // Instagram（テキスト＋URLをコピーして案内）
+      document.getElementById('share-instagram').addEventListener('click', () => {
+        copyTextToClipboard(fullShareText).then(() => {
+          showToast('文章とURLをコピーしました！Instagramの投稿やDMに貼り付けてね');
+        });
+      });
+
+      // URLのみコピー
+      document.getElementById('share-copy-url').addEventListener('click', () => {
+        copyTextToClipboard(SITE_SHARE_URL).then(() => {
+          showToast('診断ページのURLをコピーしました！');
+        });
+      });
+
+      // 端末標準の共有シート（Web Share API）
+      document.getElementById('share-native').addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: '#私のエコ妖精 - 診断結果',
+              text: shareMessage,
+              url: SITE_SHARE_URL
+            });
+          } catch (err) {
+            // キャンセル時は何もしない
+          }
+        } else {
+          copyTextToClipboard(fullShareText).then(() => {
+            showToast('共有テキストとURLをコピーしました！好きなアプリに貼り付けてね');
+          });
+        }
+      });
+
+      shareBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        shareToast.classList.remove('show');
+        shareModal.classList.add('open');
+        shareModal.setAttribute('aria-hidden', 'false');
+      });
+
+      function closeShareModal() {
+        shareModal.classList.remove('open');
+        shareModal.setAttribute('aria-hidden', 'true');
+      }
+
+      shareModalClose.addEventListener('click', closeShareModal);
+      shareModal.addEventListener('click', (e) => {
+        if (e.target === shareModal) closeShareModal();
+      });
 
       // 保存ボタンの初期化
       if (typeof setupSaveCardButton === 'function') {
