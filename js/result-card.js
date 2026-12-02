@@ -26,8 +26,8 @@ function setupSaveCardButton(getCurrentResultData) {
         ? domImg
         : await loadPlainImage(data.charImg);
 
-      // QRコード画像を読み込み
-      const qrImg = await loadPlainImage('image/太陽光診断.jpg');
+      // QRコード画像（太陽光診断.png）を読み込み
+      const qrImg = await loadPlainImage('image/太陽光診断.png');
 
       const pngUrl = await renderCardToPng(data, charImg, qrImg);
       triggerDownload(pngUrl, `my-eco-fairy_${data.score}percent.png`);
@@ -168,7 +168,7 @@ async function renderCardToPng(data, charImg, qrImg) {
   ctx.textAlign = 'center';
   ctx.fillText('#私のエコ妖精', size / 2, 982);
 
-  // 9. 右下にQRコードを控えめに配置（読み取り精度を保つため白背景枠付き）
+  // 9. 右下にQRコード（image/太陽光診断.png）を控えめに配置
   if (qrImg && qrImg.naturalWidth > 0) {
     const qrSize = 72;
     const qrPad = 6;
