@@ -11,12 +11,12 @@ const quizData = [
   },
   {
     number: "Q2",
-    question: "学校や大学で飲み物を買うとき、マイボトルを持っている。あなたなら？",
+    question: "学校で飲み物を買うとき、あなたなら？",
     options: [
       { text: "マイボトルを持っているので、使っている。", points: 4 },
-      { text: "荷物になるので使わないこともある。", points: 3 },
-      { text: "忘れないように持っていく。", points: 2 },
-      { text: "飲みたいものが無いので、容器は気にしない。", points: 1 }
+      { text: "ラベルレスのものを買うようにする。", points: 3 },
+      { text: "好きなものを買い、分別だけちゃんとする。", points: 2 },
+      { text: "容器も気にせず飲みたくなったら買う。", points: 1 }
     ]
   },
   {
@@ -33,10 +33,10 @@ const quizData = [
     number: "Q4",
     question: "スマホの充電器が壊れた。あなたなら？",
     options: [
-      { text: "修理できるか調べる／専用BOXに回収してもらう。", points: 4 },
+      { text: "修理できるか調べる/処分方法を調べ正しく捨てる。", points: 4 },
       { text: "新品を買う。", points: 3 },
       { text: "机の奥にしまう。", points: 2 },
-      { text: "友達に貸し借りする。", points: 1 }
+      { text: "そのまま使い続ける。", points: 1 }
     ]
   },
   {
