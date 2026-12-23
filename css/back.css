@@ -1,0 +1,65 @@
+@charset "UTF-8";
+
+/* =========================================
+   TOPへ戻るボタン（診断画面・結果画面 共通）
+   ========================================= */
+.back-to-top-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  z-index: 999;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 16px;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  color: #129789;
+  border: 2px solid #129789;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(18, 151, 137, 0.16);
+
+  font-family: "Kiwi Maru", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.back-to-top-btn .back-arrow {
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+/* ホバー時（PC） */
+.back-to-top-btn:hover {
+  background-color: #129789;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(18, 151, 137, 0.25);
+}
+
+.back-to-top-btn:hover .back-arrow {
+  transform: translateX(-2px);
+}
+
+/* スマホ表示（幅600px以下） */
+@media (max-width: 600px) {
+  .back-to-top-btn {
+    top: 12px;
+    left: 12px;
+    padding: 7px 12px;
+    font-size: 0.78rem;
+    gap: 4px;
+    border-width: 1.5px;
+  }
+
+  .back-to-top-btn .back-arrow {
+    font-size: 0.85rem;
+  }
+}
